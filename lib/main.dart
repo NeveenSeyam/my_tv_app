@@ -3,9 +3,23 @@ import 'package:my_tv_app/Modules/Main/MobileData/VideoLibrary/all_videu_list.da
 import 'package:my_tv_app/Modules/Main/MobileData/mobile_data_show.dart';
 import 'package:sizer/sizer.dart';
 import 'Modules/Channels/home_chanels_screen.dart';
+import 'Modules/Main/All/Movie/channel.dart';
+import 'Modules/Main/All/Movie/movie_list_screen.dart';
+import 'Modules/Main/All/Settings/add_cirtification_file.dart';
+import 'Modules/Main/All/Settings/geniral_settings.dart';
+import 'Modules/Main/All/Settings/settings_screen.dart';
+import 'Modules/Main/All/Settings/switch_device_mode.dart';
+import 'Modules/Main/All/home.dart';
+import 'Modules/Main/All/multyScreen/all_channels.dart';
+import 'Modules/Main/All/multyScreen/channels_multy_screen_list.dart';
+import 'Modules/Main/All/multyScreen/favoret.dart';
+import 'Modules/Main/All/multyScreen/multy_screen.dart';
 import 'Modules/Main/LinkOrChannelsFolder/link_or_channel_folder.dart';
 import 'Modules/Main/MobileData/LocalFolder/local_folder_view.dart';
 import 'Modules/Main/MobileData/MusicLibrary/all_music_list.dart';
+import 'Modules/Main/MobileData/XtreamCode/vpn/vpn_list.dart';
+import 'Modules/Main/MobileData/XtreamCode/vpn/vpn_sertification.dart';
+import 'Modules/Main/MobileData/XtreamCode/xtream_code_login_screen.dart';
 import 'Modules/Main/UsersList/Users_list.dart';
 import 'Modules/Main/login_type.dart';
 import 'Modules/Splash/logo_screen.dart';
@@ -40,6 +54,26 @@ class MyApp extends StatelessWidget {
           UsersListScreen.roudName: (cox) => const UsersListScreen(),
           LodingUserChanelsScreen.roudName: (cox) =>
               const LodingUserChanelsScreen(),
+          MovieListScreen.roudName: (cox) => const MovieListScreen(),
+          SettingsScreen.roudName: (cox) => const SettingsScreen(),
+          // ignore: equal_keys_in_map
+          XtreamCodeLoginScreen.roudName: (cox) =>
+              const XtreamCodeLoginScreen(),
+          VpnListScreen.roudName: (cox) => const VpnListScreen(),
+          VpnCertificationScreen.roudName: (cox) =>
+              const VpnCertificationScreen(),
+          HomeScreen.roudName: (cox) => const HomeScreen(),
+          ChannelView.roudName: (cox) => const ChannelView(),
+          MultyScreen.roudName: (cox) => const MultyScreen(),
+          ChannelsMultyScreen.roudName: (cox) => const ChannelsMultyScreen(),
+          FavorateChannelScreen.roudName: (cox) =>
+              const FavorateChannelScreen(),
+
+          AllChannelScreen.roudName: (cox) => const AllChannelScreen(),
+          GeniralSettingScreen.roudName: (cox) => const GeniralSettingScreen(),
+          AddCertificationFile.roudName: (cox) => const AddCertificationFile(),
+          SwitchDeviceModeScreen.roudName: (cox) =>
+              const SwitchDeviceModeScreen(),
         },
       );
     });

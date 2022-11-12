@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:my_tv_app/Modules/Main/All/home.dart';
 import 'package:sizer/sizer.dart';
 
 import 'Channels/home_chanels_screen.dart';
@@ -18,12 +19,16 @@ class _LodingUserChanelsScreen extends State<LodingUserChanelsScreen> {
   @override
   void initState() {
     super.initState();
-    Timer(const Duration(seconds: 5),
-        () => Navigator.of(context).pushNamed(HomeChannelsScreen.roudName));
+    Timer(const Duration(seconds: 3),
+        () => Navigator.of(context).pushNamed(HomeScreen.roudName));
   }
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitUp,
+    ]);
     return SafeArea(
       child: Scaffold(
           body: Center(

@@ -1,17 +1,164 @@
+// ignore_for_file: sort_child_properties_last
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:sizer/sizer.dart';
 
+import '../Main/All/Movie/movie_list_screen.dart';
+
 final List<Map> myProducts =
     List.generate(1000, (index) => {"id": index, "name": "Product $index"})
         .toList();
+bool visible = false;
+double width = 206.w;
+double listTypesWidth = 0;
+Color color = Color.fromARGB(255, 255, 229, 150);
 
-class HomeChannelsScreen extends StatelessWidget {
+class HomeChannelsScreen extends StatefulWidget {
   static const roudName = "/HomeChannelsScreen";
 
   const HomeChannelsScreen({super.key});
+
+  @override
+  State<HomeChannelsScreen> createState() => _HomeChannelsScreenState();
+}
+
+class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
+  void _showListTyps() {
+    setState(() {
+      width == 206.w ? width = 160.w : width = 206.w;
+      width == 206.w ? listTypesWidth = 0 : listTypesWidth = width / 3.3;
+    });
+  }
+
+  int _radioValue = 1;
+
+  int _value = 0;
+  bool nameVisible = true;
+  void _showdropDownMenu(value) {
+    setState(() {
+      _value = value;
+      value == 1
+          ? nameVisible = !nameVisible
+          : value == 2
+              ? showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      title: Text(
+                        "تأكيد التحديث",
+                        textAlign: TextAlign.end,
+                      ),
+                      content: Text(
+                        "هل انت متأكد انك تريد تحديث القنوات",
+                        textAlign: TextAlign.end,
+                      ),
+                      actions: <Widget>[
+                        Container(
+                          color: Colors.red[200],
+                          child: TextButton(
+                            child: Text(
+                              "تراجع",
+                              style: TextStyle(color: Colors.white),
+                            ),
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                        ),
+                        Container(
+                          color: Colors.green,
+                          child: TextButton(
+                            child: Text(
+                              "تحديث",
+                              style: TextStyle(color: Colors.white),
+                            ),
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                )
+              : value == 3
+                  ? showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: Text(
+                            "نمط الترتيب  ",
+                            textAlign: TextAlign.end,
+                          ),
+                          content: Container(
+                            width: 50.w,
+                            height: 40.h,
+                            child: ListView(
+                              shrinkWrap: false,
+                              children: <Widget>[
+                                for (int i = 1; i <= 5; i++)
+                                  ListTile(
+                                    title: Text(
+                                      'Radio $i',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .subtitle1
+                                          ?.copyWith(
+                                              color: i == 4
+                                                  ? Colors.black38
+                                                  : Colors.brown),
+                                    ),
+                                    leading: Radio(
+                                      value: i,
+                                      groupValue: _value,
+                                      onChanged: (value) {},
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          actions: <Widget>[
+                            Container(
+                              color: Colors.red[200],
+                              child: TextButton(
+                                child: Text(
+                                  "تراجع",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                              ),
+                            ),
+                            Container(
+                              color: Colors.green,
+                              child: TextButton(
+                                child: Text(
+                                  "تحديث",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    )
+                  : _value = value;
+    });
+  }
+
+  void _showdropDown(value) {
+    setState(() {
+      _value = value;
+    });
+  }
+  // show the dialog
 
   @override
   Widget build(BuildContext context) {
@@ -19,25 +166,211 @@ class HomeChannelsScreen extends StatelessWidget {
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
     ]);
-    return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.all(3.w),
-        child: GridView.builder(
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 160,
-                childAspectRatio: 4 / 3,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 20),
-            itemCount: myProducts.length,
-            itemBuilder: (BuildContext ctx, index) {
-              return Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    color: Colors.amber,
-                    borderRadius: BorderRadius.circular(15)),
-                child: Text(myProducts[index]["name"]),
-              );
-            }),
+    return SafeArea(
+      child: Scaffold(
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                // width: 220,
+                // height: 50.h,
+                // padding: EdgeInsets.all(3.w),
+                child: Column(
+                  children: [
+                    Container(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.w),
+                      alignment: Alignment.centerLeft,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            child: Row(
+                              children: [
+                                Icon(Icons.arrow_back_sharp),
+                                SizedBox(
+                                  width: 2.w,
+                                ),
+                                // IconButton(
+                                //     icon: Icon(Icons.more_vert),
+                                //     onPressed: () {}),
+                                DropdownButton(
+                                  value: _value,
+                                  items: const <DropdownMenuItem<int>>[
+                                    DropdownMenuItem(
+                                      child: Text(''),
+                                      value: 0,
+                                    ),
+                                    DropdownMenuItem(
+                                      child: Text('إخفاء اسم  القناة'),
+                                      value: 1,
+                                    ),
+                                    DropdownMenuItem(
+                                      child: Text(
+                                          'تحديث القنوات والأفلام والمسلسلات'),
+                                      value: 2,
+                                    ),
+                                    DropdownMenuItem(
+                                      child: Text('الترتيب'),
+                                      value: 3,
+                                    ),
+                                  ],
+                                  icon: Icon(Icons.more_vert),
+
+                                  onChanged: (value) {
+                                    _showdropDownMenu(value);
+                                  },
+                                  // onChanged: (int value) {
+                                  //   _showdropDown(value);
+                                  // },
+                                ),
+                              ],
+                            ),
+                          ),
+                          Center(
+                            child: Container(
+                              child: Text('data'),
+                              alignment: Alignment.centerLeft,
+                            ),
+                          ),
+                          Row(
+                            children: [
+                              GestureDetector(
+                                  onTap: () {
+                                    _showListTyps();
+                                  },
+                                  child: Image.asset('assets/hamburger.png')),
+                              SizedBox(
+                                width: 4.w,
+                              ),
+                              Image.asset(
+                                'assets/iptv.png',
+                                width: 20.w,
+                                fit: BoxFit.fill,
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Row(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(2.w),
+                    child: SizedBox(
+                      width: width,
+                      height: 35.7.h,
+                      child: GridView.builder(
+                          gridDelegate:
+                              const SliverGridDelegateWithMaxCrossAxisExtent(
+                                  maxCrossAxisExtent: 160,
+                                  childAspectRatio: 4 / 3,
+                                  crossAxisSpacing: 10,
+                                  mainAxisSpacing: 20),
+                          itemCount: myProducts.length,
+                          itemBuilder: (BuildContext ctx, index) {
+                            return GestureDetector(
+                              onTap: () {
+                                Navigator.of(context)
+                                    .pushNamed(MovieListScreen.roudName);
+                              },
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    height: double.infinity,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                        color: Colors.amber,
+                                        borderRadius:
+                                            BorderRadius.circular(15)),
+                                    child: nameVisible == true
+                                        ? Text(myProducts[index]["name"])
+                                        : null,
+                                  ),
+                                  const Padding(
+                                    padding: EdgeInsets.all(8.0),
+                                    child: Icon(
+                                      Icons.favorite,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                ],
+                              ),
+                            );
+                          }),
+                    ),
+                  ),
+                  Visibility(
+                    visible: listTypesWidth == 0 ? false : true,
+                    child: SizedBox(
+                        width: width / 3.3,
+                        height: 35.7.h,
+                        child: Container(
+                          color: Color.fromARGB(255, 255, 249, 243),
+                          child: Column(children: [
+                            Container(
+                              height: 4.h,
+                              child: TextField(
+                                decoration: InputDecoration(
+                                  border: OutlineInputBorder(),
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: const [
+                                  Text('0'),
+                                  Text('الكل'),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: const [
+                                  Text('0'),
+                                  Text(' المفضلة '),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: const [
+                                  Text('0'),
+                                  Text('CHANNEL HISTORY'),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: const [
+                                  Text('0'),
+                                  Text('فئات غير مصنفة'),
+                                ],
+                              ),
+                            ),
+                          ]),
+                        )),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

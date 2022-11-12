@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:my_tv_app/Modules/Main/MobileData/XtreamCode/xtream_code_login_screen.dart';
 import 'package:sizer/sizer.dart';
 
 import 'LinkOrChannelsFolder/link_or_channel_folder.dart';
@@ -14,6 +16,10 @@ class LoginTypeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitUp,
+    ]);
     return Scaffold(
       body: Container(
         // alignment: Alignment.center,
@@ -23,7 +29,7 @@ class LoginTypeScreen extends StatelessWidget {
           CustomButton(
             'M3U تسجيل الدخول باستخدام رابط او ملف قنوات ',
             (() {
-              Navigator.of(context).pushNamed(LinkOrChannelsFolder.roudName);
+              Navigator.pushNamed(context, LinkOrChannelsFolder.roudName);
             }),
           ),
           SizedBox(
@@ -44,7 +50,7 @@ class LoginTypeScreen extends StatelessWidget {
             'XTREAM CODES API تسجيل الدخول باستخدام ',
             (() {
               Navigator.of(context).pushNamed(
-                LoginTypeScreen.roudName,
+                XtreamCodeLoginScreen.roudName,
               );
             }),
           ),
