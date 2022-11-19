@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:my_tv_app/Modules/Main/MobileData/XtreamCode/xtream_code_login_screen.dart';
 import 'package:sizer/sizer.dart';
 
@@ -28,8 +26,17 @@ class LoginTypeScreen extends StatelessWidget {
           Image.asset('assets/iptv.png'),
           CustomButton(
             'M3U تسجيل الدخول باستخدام رابط او ملف قنوات ',
-            (() {
+            (() async {
               Navigator.pushNamed(context, LinkOrChannelsFolder.roudName);
+
+              // try {
+              //   final response = await GetDataAPi().fetch();
+              //   // log("response ${response}");
+              // } catch (f) {
+              //   log("response catch $f");
+
+              //   //    UIHelper.showNotification(f.message);
+              // }
             }),
           ),
           SizedBox(
@@ -85,7 +92,7 @@ class LoginTypeScreen extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        color: Color(0XFF22496B),
+        color: const Color(0XFF22496B),
       ),
       padding: EdgeInsets.all(2.h),
       child: Padding(
