@@ -34,7 +34,9 @@ class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
   }
 
   int _radioValue = 1;
-
+  Color tabColor = Colors.white;
+  int tabSelected = 0;
+  bool isTap = false;
   int _value = 0;
   bool nameVisible = true;
   void _showdropDownMenu(value) {
@@ -153,11 +155,6 @@ class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
     });
   }
 
-  void _showdropDown(value) {
-    setState(() {
-      _value = value;
-    });
-  }
   // show the dialog
 
   @override
@@ -187,7 +184,11 @@ class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
                           Container(
                             child: Row(
                               children: [
-                                Icon(Icons.arrow_back_sharp),
+                                GestureDetector(
+                                    onTap: () {
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Icon(Icons.arrow_back_sharp)),
                                 SizedBox(
                                   width: 2.w,
                                 ),
@@ -229,7 +230,7 @@ class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
                           ),
                           Center(
                             child: Container(
-                              child: Text('data'),
+                              child: Text('القناة'),
                               alignment: Alignment.centerLeft,
                             ),
                           ),
@@ -319,50 +320,75 @@ class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
                                 ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text('0'),
-                                  Text('الكل'),
-                                ],
+                            SizedBox(
+                              height: 1.h,
+                            ),
+                            GestureDetector(
+                              onTap: () {},
+                              child: Container(
+                                color: tabColor,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: const [
+                                      Text('0'),
+                                      Text('الكل'),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text('0'),
-                                  Text(' المفضلة '),
-                                ],
+                            GestureDetector(
+                              onTap: () {},
+                              child: Container(
+                                color: tabColor,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: const [
+                                      Text('0'),
+                                      Text(' المفضلة '),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text('0'),
-                                  Text('CHANNEL HISTORY'),
-                                ],
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text('0'),
-                                  Text('فئات غير مصنفة'),
-                                ],
-                              ),
-                            ),
+                            GestureDetector(
+                                onTap: () {},
+                                child: Container(
+                                  color: tabColor,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: const [
+                                        Text('0'),
+                                        Text('CHANNEL HISTORY'),
+                                      ],
+                                    ),
+                                  ),
+                                )),
+                            GestureDetector(
+                                onTap: () {},
+                                child: Container(
+                                  color: tabColor,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: const [
+                                        Text('0'),
+                                        Text('فئات غير مصنفة'),
+                                      ],
+                                    ),
+                                  ),
+                                )),
                           ]),
                         )),
                   ),

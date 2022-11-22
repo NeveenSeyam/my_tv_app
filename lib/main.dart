@@ -9,6 +9,8 @@ import 'Modules/Main/All/Settings/add_cirtification_file.dart';
 import 'Modules/Main/All/Settings/geniral_settings.dart';
 import 'Modules/Main/All/Settings/settings_screen.dart';
 import 'Modules/Main/All/Settings/switch_device_mode.dart';
+import 'Modules/Main/All/Settings/time_style.dart';
+import 'Modules/Main/All/Settings/tv_program_guide.dart';
 import 'Modules/Main/All/home.dart';
 import 'Modules/Main/All/multyScreen/all_channels.dart';
 import 'Modules/Main/All/multyScreen/channels_multy_screen_list.dart';
@@ -74,6 +76,8 @@ class MyApp extends StatelessWidget {
           AddCertificationFile.roudName: (cox) => const AddCertificationFile(),
           SwitchDeviceModeScreen.roudName: (cox) =>
               const SwitchDeviceModeScreen(),
+          TimeStyleScreen.roudName: (cox) => const TimeStyleScreen(),
+          TvProgramGuideScreen.roudName: (cox) => const TvProgramGuideScreen(),
         },
       );
     });

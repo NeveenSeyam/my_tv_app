@@ -167,7 +167,11 @@ class _MovieListScreenState extends State<MovieListScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              Icon(Icons.arrow_back_sharp),
+                              GestureDetector(
+                                  onTap: () {
+                                    Navigator.of(context).pop();
+                                  },
+                                  child: Icon(Icons.arrow_back_sharp)),
                               SizedBox(
                                 width: 2.w,
                               ),

@@ -21,7 +21,7 @@ class _ChannelViewState extends State<ChannelView> {
     super.initState();
 
     _videoPlayerController = VlcPlayerController.network(
-      'http://7a7a-m3u.live:8880/abuelabed/0599509998/2339',
+      'http://7a7a-m3u.live:8880/abuelabed/0599509998/27107',
       hwAcc: HwAcc.full,
       autoPlay: true,
       options: VlcPlayerOptions(),

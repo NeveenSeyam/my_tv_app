@@ -32,14 +32,16 @@ class HomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Container(
+                  width: 50.w,
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Icon(Icons.add_a_photo),
-                      Icon(Icons.add_a_photo),
-                      Icon(Icons.add_a_photo),
-                      Icon(Icons.add_a_photo),
-                      Icon(Icons.add_a_photo),
-                      Icon(Icons.add_a_photo),
+                      Icon(Icons.people),
+                      Icon(Icons.video_camera_back),
+                      Icon(Icons.person),
+                      Icon(Icons.notifications),
+                      Icon(Icons.lock),
+                      Icon(Icons.search),
                     ],
                   ),
                 ),
