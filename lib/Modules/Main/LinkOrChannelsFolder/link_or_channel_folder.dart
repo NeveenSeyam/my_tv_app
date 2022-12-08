@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:sizer/sizer.dart';
@@ -26,6 +27,10 @@ class LinkOrChannelsFolder extends StatefulWidget {
 class _LinkOrChannelsFolderState extends State<LinkOrChannelsFolder> {
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitUp,
+    ]);
     return SafeArea(
       child: Scaffold(
         body: Container(

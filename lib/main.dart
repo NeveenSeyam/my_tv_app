@@ -26,9 +26,11 @@ import 'Modules/Main/UsersList/Users_list.dart';
 import 'Modules/Main/login_type.dart';
 import 'Modules/Splash/logo_screen.dart';
 import 'Modules/loding_user_chanels_screen.dart';
+import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -51,12 +53,14 @@ class MyApp extends StatelessWidget {
           AllVideoScreen.roudName: (cox) => const AllVideoScreen(),
           LocalFolderView.roudName: (cox) => const LocalFolderView(),
           AllMusicScreen.roudName: (cox) => const AllMusicScreen(),
-          HomeChannelsScreen.roudName: (cox) => const HomeChannelsScreen(),
+          // HomeChannelsScreen.roudName: (cox) => const HomeChannelsScreen(),
           LinkOrChannelsFolder.roudName: (cox) => const LinkOrChannelsFolder(),
           UsersListScreen.roudName: (cox) => const UsersListScreen(),
           LodingUserChanelsScreen.roudName: (cox) =>
               const LodingUserChanelsScreen(),
-          MovieListScreen.roudName: (cox) => const MovieListScreen(),
+          // MovieListScreen.roudName: (cox) => MovieListScreen(
+          //       urlink: '',
+          //     ),
           SettingsScreen.roudName: (cox) => const SettingsScreen(),
           // ignore: equal_keys_in_map
           XtreamCodeLoginScreen.roudName: (cox) =>
@@ -65,7 +69,7 @@ class MyApp extends StatelessWidget {
           VpnCertificationScreen.roudName: (cox) =>
               const VpnCertificationScreen(),
           HomeScreen.roudName: (cox) => const HomeScreen(),
-          ChannelView.roudName: (cox) => const ChannelView(),
+          // ChannelView.roudName: (cox) => ChannelView(''),
           MultyScreen.roudName: (cox) => const MultyScreen(),
           ChannelsMultyScreen.roudName: (cox) => const ChannelsMultyScreen(),
           FavorateChannelScreen.roudName: (cox) =>

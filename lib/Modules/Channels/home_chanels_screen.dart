@@ -4,8 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:my_tv_app/Models/data_model.dart';
 import 'package:sizer/sizer.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../provider/date_provider.dart';
+import '../../utils/failure.dart';
 import '../Main/All/Movie/movie_list_screen.dart';
 
 final List<Map> myProducts =
@@ -16,16 +20,32 @@ double width = 206.w;
 double listTypesWidth = 0;
 Color color = Color.fromARGB(255, 255, 229, 150);
 
-class HomeChannelsScreen extends StatefulWidget {
+class HomeChannelsScreen extends ConsumerStatefulWidget {
+  String category;
   static const roudName = "/HomeChannelsScreen";
 
-  const HomeChannelsScreen({super.key});
+  HomeChannelsScreen(this.category, {super.key});
 
   @override
-  State<HomeChannelsScreen> createState() => _HomeChannelsScreenState();
+  _HomeChannelsScreenState createState() => _HomeChannelsScreenState();
 }
 
-class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
+class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
+  late Future _fetchedData;
+
+  Future _getContentData() async {
+    //! get access to the DataProvider Class
+    final dataProv = ref.read(dataProvider);
+    //! call the getDataRequset method to get the data
+    return await dataProv.getDataRequset();
+  }
+
+  @override
+  void initState() {
+    _fetchedData = _getContentData();
+    super.initState();
+  }
+
   void _showListTyps() {
     setState(() {
       width == 206.w ? width = 160.w : width = 206.w;
@@ -165,236 +185,299 @@ class _HomeChannelsScreenState extends State<HomeChannelsScreen> {
     ]);
     return SafeArea(
       child: Scaffold(
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              Container(
-                // width: 220,
-                // height: 50.h,
-                // padding: EdgeInsets.all(3.w),
-                child: Column(
-                  children: [
-                    Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.w),
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Container(
-                            child: Row(
-                              children: [
-                                GestureDetector(
-                                    onTap: () {
-                                      Navigator.of(context).pop();
-                                    },
-                                    child: Icon(Icons.arrow_back_sharp)),
-                                SizedBox(
-                                  width: 2.w,
-                                ),
-                                // IconButton(
-                                //     icon: Icon(Icons.more_vert),
-                                //     onPressed: () {}),
-                                DropdownButton(
-                                  value: _value,
-                                  items: const <DropdownMenuItem<int>>[
-                                    DropdownMenuItem(
-                                      child: Text(''),
-                                      value: 0,
-                                    ),
-                                    DropdownMenuItem(
-                                      child: Text('إخفاء اسم  القناة'),
-                                      value: 1,
-                                    ),
-                                    DropdownMenuItem(
-                                      child: Text(
-                                          'تحديث القنوات والأفلام والمسلسلات'),
-                                      value: 2,
-                                    ),
-                                    DropdownMenuItem(
-                                      child: Text('الترتيب'),
-                                      value: 3,
-                                    ),
-                                  ],
-                                  icon: Icon(Icons.more_vert),
+        body: Consumer(
+          builder: (context, ref, child) => FutureBuilder(
+            //! we use the future we created in the initState to get the data
+            future: _fetchedData,
+            builder: (context, snapshot) {
+              //! if data still loading show the loader
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return SizedBox(
+                  height: 70.h,
+                  child: const Center(
+                    child: CircularProgressIndicator(),
+                  ),
+                );
+              }
+              //! if there is an error show the error message
+              if (snapshot.hasError) {
+                return Center(
+                  child: Text('Error: ${snapshot.error}'),
+                );
+              }
 
-                                  onChanged: (value) {
-                                    _showdropDownMenu(value);
-                                  },
-                                  // onChanged: (int value) {
-                                  //   _showdropDown(value);
-                                  // },
-                                ),
-                              ],
-                            ),
-                          ),
-                          Center(
-                            child: Container(
-                              child: Text('القناة'),
+              if (snapshot.hasData) {
+                if (snapshot.data is Failure) {
+                  return Center(child: Text(snapshot.data.toString()));
+                }
+                //! we get the data form dataProvider
+                //! and  handle the null value
+                var dataList =
+                    ref.watch(dataProvider).getDataList ?? ChannelData();
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Container(
+                        // width: 220,
+                        // height: 50.h,
+                        // padding: EdgeInsets.all(3.w),
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 2.w, vertical: 2.w),
                               alignment: Alignment.centerLeft,
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Container(
+                                    child: Row(
+                                      children: [
+                                        GestureDetector(
+                                            onTap: () {
+                                              Navigator.of(context).pop();
+                                            },
+                                            child:
+                                                Icon(Icons.arrow_back_sharp)),
+                                        SizedBox(
+                                          width: 2.w,
+                                        ),
+                                        // IconButton(
+                                        //     icon: Icon(Icons.more_vert),
+                                        //     onPressed: () {}),
+                                        DropdownButton(
+                                          value: _value,
+                                          items: const <DropdownMenuItem<int>>[
+                                            DropdownMenuItem(
+                                              child: Text(''),
+                                              value: 0,
+                                            ),
+                                            DropdownMenuItem(
+                                              child: Text('إخفاء اسم  القناة'),
+                                              value: 1,
+                                            ),
+                                            DropdownMenuItem(
+                                              child: Text(
+                                                  'تحديث القنوات والأفلام والمسلسلات'),
+                                              value: 2,
+                                            ),
+                                            DropdownMenuItem(
+                                              child: Text('الترتيب'),
+                                              value: 3,
+                                            ),
+                                          ],
+                                          icon: Icon(Icons.more_vert),
+
+                                          onChanged: (value) {
+                                            _showdropDownMenu(value);
+                                          },
+                                          // onChanged: (int value) {
+                                          //   _showdropDown(value);
+                                          // },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Center(
+                                    child: Container(
+                                      child: Text('القناة'),
+                                      alignment: Alignment.centerLeft,
+                                    ),
+                                  ),
+                                  Row(
+                                    children: [
+                                      GestureDetector(
+                                          onTap: () {
+                                            _showListTyps();
+                                          },
+                                          child: Image.asset(
+                                              'assets/hamburger.png')),
+                                      SizedBox(
+                                        width: 4.w,
+                                      ),
+                                      Image.asset(
+                                        'assets/iptv.png',
+                                        width: 20.w,
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(2.w),
+                            child: SizedBox(
+                              width: width,
+                              height: 35.7.h,
+                              child: GridView.builder(
+                                  gridDelegate:
+                                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                                          maxCrossAxisExtent: 160,
+                                          childAspectRatio: 4 / 3,
+                                          crossAxisSpacing: 10,
+                                          mainAxisSpacing: 20),
+                                  itemCount: dataList.resources?.length ?? 0,
+                                  itemBuilder: (BuildContext ctx, index) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        // Navigator.of(context).pushNamed(
+                                        //   MovieListScreen,
+                                        // );
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  MovieListScreen(
+                                                    urlink: dataList
+                                                            .resources?[index]
+                                                            .urlLink ??
+                                                        "",
+                                                  )),
+                                        );
+                                      },
+                                      child: Stack(
+                                        children: [
+                                          Container(
+                                            height: double.infinity,
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                                color: Colors.amber,
+                                                borderRadius:
+                                                    BorderRadius.circular(15)),
+                                            child: nameVisible == true
+                                                /* &&
+                                                    dataList.resources?[index]
+                                                            .catgeroy ==
+                                                        widget.category */
+                                                ? Text(dataList
+                                                        .resources?[index]
+                                                        .name ??
+                                                    "")
+                                                : null,
+                                          ),
+                                          const Padding(
+                                            padding: EdgeInsets.all(8.0),
+                                            child: Icon(
+                                              Icons.favorite,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    );
+                                  }),
                             ),
                           ),
-                          Row(
-                            children: [
-                              GestureDetector(
-                                  onTap: () {
-                                    _showListTyps();
-                                  },
-                                  child: Image.asset('assets/hamburger.png')),
-                              SizedBox(
-                                width: 4.w,
-                              ),
-                              Image.asset(
-                                'assets/iptv.png',
-                                width: 20.w,
-                                fit: BoxFit.fill,
-                              ),
-                            ],
+
+                          // ListView(
+                          //   children: [],
+                          // ),
+
+                          Visibility(
+                            visible: listTypesWidth == 0 ? false : true,
+                            child: SizedBox(
+                                width: width / 3.3,
+                                height: 35.7.h,
+                                child: Container(
+                                  color: Color.fromARGB(255, 255, 249, 243),
+                                  child: Column(children: [
+                                    Container(
+                                      height: 4.h,
+                                      child: TextField(
+                                        decoration: InputDecoration(
+                                          border: OutlineInputBorder(),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 1.h,
+                                    ),
+                                    GestureDetector(
+                                      onTap: () {},
+                                      child: Container(
+                                        color: tabColor,
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: const [
+                                              Text('0'),
+                                              Text('الكل'),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    GestureDetector(
+                                      onTap: () {},
+                                      child: Container(
+                                        color: tabColor,
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: const [
+                                              Text('0'),
+                                              Text(' المفضلة '),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    GestureDetector(
+                                        onTap: () {},
+                                        child: Container(
+                                          color: tabColor,
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: const [
+                                                Text('0'),
+                                                Text('CHANNEL HISTORY'),
+                                              ],
+                                            ),
+                                          ),
+                                        )),
+                                    GestureDetector(
+                                        onTap: () {},
+                                        child: Container(
+                                          color: tabColor,
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: const [
+                                                Text('0'),
+                                                Text('فئات غير مصنفة'),
+                                              ],
+                                            ),
+                                          ),
+                                        )),
+                                  ]),
+                                )),
                           ),
                         ],
                       ),
-                    ),
-                  ],
-                ),
-              ),
-              Row(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.all(2.w),
-                    child: SizedBox(
-                      width: width,
-                      height: 35.7.h,
-                      child: GridView.builder(
-                          gridDelegate:
-                              const SliverGridDelegateWithMaxCrossAxisExtent(
-                                  maxCrossAxisExtent: 160,
-                                  childAspectRatio: 4 / 3,
-                                  crossAxisSpacing: 10,
-                                  mainAxisSpacing: 20),
-                          itemCount: myProducts.length,
-                          itemBuilder: (BuildContext ctx, index) {
-                            return GestureDetector(
-                              onTap: () {
-                                Navigator.of(context)
-                                    .pushNamed(MovieListScreen.roudName);
-                              },
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    height: double.infinity,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                        color: Colors.amber,
-                                        borderRadius:
-                                            BorderRadius.circular(15)),
-                                    child: nameVisible == true
-                                        ? Text(myProducts[index]["name"])
-                                        : null,
-                                  ),
-                                  const Padding(
-                                    padding: EdgeInsets.all(8.0),
-                                    child: Icon(
-                                      Icons.favorite,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                ],
-                              ),
-                            );
-                          }),
-                    ),
+                    ],
                   ),
-                  Visibility(
-                    visible: listTypesWidth == 0 ? false : true,
-                    child: SizedBox(
-                        width: width / 3.3,
-                        height: 35.7.h,
-                        child: Container(
-                          color: Color.fromARGB(255, 255, 249, 243),
-                          child: Column(children: [
-                            Container(
-                              height: 4.h,
-                              child: TextField(
-                                decoration: InputDecoration(
-                                  border: OutlineInputBorder(),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              height: 1.h,
-                            ),
-                            GestureDetector(
-                              onTap: () {},
-                              child: Container(
-                                color: tabColor,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: const [
-                                      Text('0'),
-                                      Text('الكل'),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: () {},
-                              child: Container(
-                                color: tabColor,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: const [
-                                      Text('0'),
-                                      Text(' المفضلة '),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            GestureDetector(
-                                onTap: () {},
-                                child: Container(
-                                  color: tabColor,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: const [
-                                        Text('0'),
-                                        Text('CHANNEL HISTORY'),
-                                      ],
-                                    ),
-                                  ),
-                                )),
-                            GestureDetector(
-                                onTap: () {},
-                                child: Container(
-                                  color: tabColor,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: const [
-                                        Text('0'),
-                                        Text('فئات غير مصنفة'),
-                                      ],
-                                    ),
-                                  ),
-                                )),
-                          ]),
-                        )),
-                  ),
-                ],
-              ),
-            ],
+                );
+              }
+              return Container();
+            },
           ),
         ),
       ),

@@ -63,16 +63,18 @@ class BaseDioApi {
     }
   }
 
-  Future<String> getRequest() async {
+  Future<Map<String, dynamic>> getRequest() async {
     debugPrint('url $url');
     debugPrint('queryParameters ${queryParameters()}');
     try {
       _response = await _dio.get(
         url,
-        options: Options(contentType: "application/octet-stream"),
+        options: Options(
+            contentType: "application/octet-stream",
+            headers: {'x-version': "1"}),
         queryParameters: queryParameters(),
       );
-      log("_response ${_response.toString().substring(0, 10000)}");
+      // log("_response ${_response.toString().substring(0, 10000)}");
       return _response.data;
     } on DioError catch (e) {
       //log("_response $e");

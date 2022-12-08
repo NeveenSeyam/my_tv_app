@@ -4,8 +4,9 @@ import 'package:my_tv_app/Modules/Main/All/Movie/vlc_player_with_controls.dart';
 
 class ChannelView extends StatefulWidget {
   static const roudName = "/ChannelView";
+  String urlink;
 
-  const ChannelView({super.key});
+  ChannelView(this.urlink, {super.key});
 
   @override
   State<ChannelView> createState() => _ChannelViewState();
@@ -21,7 +22,7 @@ class _ChannelViewState extends State<ChannelView> {
     super.initState();
 
     _videoPlayerController = VlcPlayerController.network(
-      'http://7a7a-m3u.live:8880/abuelabed/0599509998/27107',
+      widget.urlink,
       hwAcc: HwAcc.full,
       autoPlay: true,
       options: VlcPlayerOptions(),

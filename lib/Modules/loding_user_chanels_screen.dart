@@ -20,7 +20,8 @@ class _LodingUserChanelsScreen extends State<LodingUserChanelsScreen> {
   void initState() {
     super.initState();
     Timer(const Duration(seconds: 3),
-        () => Navigator.of(context).pushNamed(HomeScreen.roudName));
+        () => Navigator.popAndPushNamed(context, HomeScreen.roudName));
+    // Navigator.of(context).pushNamedAndRemoveUntil(context,HomeScreen.roudName));
   }
 
   @override

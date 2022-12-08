@@ -1,7 +1,7 @@
 class ApiUrls {
-  static const String baseUrl = 'http://7a7a-m3u.live:8080';
+  static const String baseUrl =
+      'http://mohmohzobeidah22-001-site1.btempurl.com/api';
 
   // auth
-  static const String data =
-      '$baseUrl/get.php?username=abuelabed&password=0599509998&type=m3u&output=ts';
+  static String data(page) => '$baseUrl/Resource?Pagenumber=$page';
 }
