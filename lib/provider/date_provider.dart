@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:my_tv_app/Models/movie_data.dart';
 
 import '../Models/data_model.dart';
 import '../api/data/get_data_api.dart';
@@ -11,38 +12,28 @@ final dataProvider =
 
 class DataProvider extends ChangeNotifier {
   //! create the data object
-  ChannelData? _channelList = ChannelData();
+  AllMovie? _allMovie = AllMovie();
 //! create get method for the data object
-  ChannelData? get getDataList => _channelList;
-  void setChannelList(ChannelData channelList) {
-    if (_channelList?.pagination == null) {
-      _channelList = channelList;
-    } else {
-      _channelList?.pagination?.currentPage =
-          channelList.pagination?.currentPage;
-
-      channelList.resources?.forEach((element) {
-        _channelList?.resources?.add(element);
-      });
-    }
-
+  AllMovie? get getDataList => _allMovie;
+  void setAllMovieList(AllMovie allMovie) {
+    _allMovie = allMovie;
     notifyListeners();
   }
 
   Future getDataRequset({page}) async {
     //! we create this object to set new data to the data object
-    ChannelData? channelList = ChannelData();
+    AllMovie? allMovie = AllMovie();
 
     try {
       //! here we call the api and get the data using the Fetch method
-      final response = await GetDataAPi(page: page ?? "1").fetch();
+      final response = await GetDataAPi().fetch();
       //! use FormJson method to convert the data to the data object
-      channelList = ChannelData.fromJson(response);
+      allMovie = AllMovie.fromJson(response);
       log("response $response");
       //! set the new data to the data object
-      setChannelList(channelList);
+      setAllMovieList(allMovie);
 
-      return channelList;
+      return allMovie;
     } on Failure catch (f) {
       log("message $f");
       return f;

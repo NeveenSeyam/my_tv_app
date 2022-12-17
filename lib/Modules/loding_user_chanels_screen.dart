@@ -7,9 +7,10 @@ import 'package:sizer/sizer.dart';
 import 'Channels/home_chanels_screen.dart';
 
 class LodingUserChanelsScreen extends StatefulWidget {
+  String url;
   static const roudName = "/LodingUserChanelsScreen";
 
-  const LodingUserChanelsScreen({super.key});
+  LodingUserChanelsScreen(this.url, {super.key});
 
   @override
   State<LodingUserChanelsScreen> createState() => _LodingUserChanelsScreen();
@@ -19,8 +20,12 @@ class _LodingUserChanelsScreen extends State<LodingUserChanelsScreen> {
   @override
   void initState() {
     super.initState();
-    Timer(const Duration(seconds: 3),
-        () => Navigator.popAndPushNamed(context, HomeScreen.roudName));
+    Timer(
+        const Duration(seconds: 3),
+        () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => HomeScreen(widget.url)),
+            ));
     // Navigator.of(context).pushNamedAndRemoveUntil(context,HomeScreen.roudName));
   }
 

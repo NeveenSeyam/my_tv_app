@@ -8,9 +8,10 @@ import 'package:sizer/sizer.dart';
 import '../../../Wedgits/CustomContainerRadious.dart';
 
 class HomeScreen extends StatelessWidget {
+  String url;
   static const roudName = "/HomeScreen";
 
-  const HomeScreen({super.key});
+  HomeScreen(this.url, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -37,11 +38,11 @@ class HomeScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
+                    SizedBox(
                       width: 50.w,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
+                        children: const [
                           Icon(Icons.people),
                           Icon(Icons.video_camera_back),
                           Icon(Icons.person),
@@ -53,8 +54,8 @@ class HomeScreen extends StatelessWidget {
                     ),
                     Container(
                       width: 30.w,
-                      child: Text('data'),
                       alignment: Alignment.centerLeft,
+                      child: const Text('data'),
                     ),
                     Image.asset(
                       'assets/iptv.png',
@@ -69,7 +70,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Padding(
                     padding: EdgeInsets.all(5.w),
-                    child: Container(
+                    child: SizedBox(
                       width: 130.w,
                       child: Column(
                         children: [
@@ -85,8 +86,7 @@ class HomeScreen extends StatelessWidget {
                                     MaterialPageRoute(
                                         builder: (context) =>
                                             HomeChannelsScreen(
-                                              "movie",
-                                            )),
+                                                "get_vod_categories")),
                                   );
                                 },
                                 child: CustomContainerRadious(
@@ -132,8 +132,7 @@ class HomeScreen extends StatelessWidget {
                                     MaterialPageRoute(
                                         builder: (context) =>
                                             HomeChannelsScreen(
-                                              "series",
-                                            )),
+                                                "get_series_categories")),
                                   );
                                 },
                                 child: CustomContainerRadious(
@@ -184,8 +183,8 @@ class HomeScreen extends StatelessWidget {
                                       .pushNamed(SettingsScreen.roudName);
                                 },
                                 child: CustomContainerRadious(
-                                  color: Color(0xff73AC87),
-                                  child: Center(
+                                  color: const Color(0xff73AC87),
+                                  child: const Center(
                                     child: Text(
                                       'الإعدادات',
                                       style: TextStyle(color: Colors.white),
@@ -199,8 +198,8 @@ class HomeScreen extends StatelessWidget {
                                       .pushNamed(MultyScreen.roudName);
                                 },
                                 child: CustomContainerRadious(
-                                  color: Color(0xff73AC87),
-                                  child: Center(
+                                  color: const Color(0xff73AC87),
+                                  child: const Center(
                                     child: Text(
                                       'شاشة متعددة',
                                       style: TextStyle(color: Colors.white),
@@ -214,8 +213,8 @@ class HomeScreen extends StatelessWidget {
                                       .pushNamed(SettingsScreen.roudName);
                                 },
                                 child: CustomContainerRadious(
-                                  color: Color(0xff73AC87),
-                                  child: Center(
+                                  color: const Color(0xff73AC87),
+                                  child: const Center(
                                       child: Text(
                                     'البث المباشر مع دليل البرامج التلفزيونية',
                                     style: TextStyle(color: Colors.white),
@@ -238,9 +237,8 @@ class HomeScreen extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => HomeChannelsScreen(
-                                    "",
-                                  )),
+                              builder: (context) =>
+                                  HomeChannelsScreen("get_live_streams")),
                         );
                       },
                       child: CustomContainerRadious(
@@ -284,7 +282,7 @@ class HomeScreen extends StatelessWidget {
               Container(
                 alignment: Alignment.centerLeft,
                 padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: Text('User : UserName'),
+                child: const Text('User : UserName'),
               )
             ],
           )),

@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -31,12 +30,13 @@ class BaseDioApi {
         queryParameters: queryParameters(),
         data: body(),
       );
+      // log("resssss ${_response.data} ")
 
       return _response.data;
     } on DioError catch (e) {
       debugPrint(e.message);
       debugPrint("${e.response}");
-      debugPrint(e.response!.data['message']);
+      //debugPrint(e.response!.data['message']);
       // UIHelper.showNotification(e.response!.data['message']);
 
       switch (e.type) {
@@ -63,7 +63,7 @@ class BaseDioApi {
     }
   }
 
-  Future<Map<String, dynamic>> getRequest() async {
+  Future<dynamic> getRequest() async {
     debugPrint('url $url');
     debugPrint('queryParameters ${queryParameters()}');
     try {

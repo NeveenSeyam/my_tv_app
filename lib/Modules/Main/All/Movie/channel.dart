@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_vlc_player/flutter_vlc_player.dart';
 import 'package:my_tv_app/Modules/Main/All/Movie/vlc_player_with_controls.dart';
@@ -20,11 +22,13 @@ class _ChannelViewState extends State<ChannelView> {
   @override
   void initState() {
     super.initState();
-
+    log("urlink ${widget.urlink}");
     _videoPlayerController = VlcPlayerController.network(
       widget.urlink,
-      hwAcc: HwAcc.full,
+
+      /// hwAcc: HwAcc.full,
       autoPlay: true,
+
       options: VlcPlayerOptions(),
     );
   }
@@ -42,8 +46,10 @@ class _ChannelViewState extends State<ChannelView> {
     return Scaffold(
         body: Center(
       child: SizedBox(
-        height: 400,
+        //height: 400,
+        width: MediaQuery.of(context).size.width,
         child: VlcPlayerWithControls(
+          showControls: true,
           key: _key,
           controller: _videoPlayerController,
         ),

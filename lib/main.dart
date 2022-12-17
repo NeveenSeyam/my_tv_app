@@ -56,8 +56,8 @@ class MyApp extends StatelessWidget {
           // HomeChannelsScreen.roudName: (cox) => const HomeChannelsScreen(),
           LinkOrChannelsFolder.roudName: (cox) => const LinkOrChannelsFolder(),
           UsersListScreen.roudName: (cox) => const UsersListScreen(),
-          LodingUserChanelsScreen.roudName: (cox) =>
-              const LodingUserChanelsScreen(),
+          // LodingUserChanelsScreen.roudName: (cox) =>
+          //     const LodingUserChanelsScreen(),
           // MovieListScreen.roudName: (cox) => MovieListScreen(
           //       urlink: '',
           //     ),
@@ -68,7 +68,7 @@ class MyApp extends StatelessWidget {
           VpnListScreen.roudName: (cox) => const VpnListScreen(),
           VpnCertificationScreen.roudName: (cox) =>
               const VpnCertificationScreen(),
-          HomeScreen.roudName: (cox) => const HomeScreen(),
+          // HomeScreen.roudName: (cox) =>  HomeScreen(),
           // ChannelView.roudName: (cox) => ChannelView(''),
           MultyScreen.roudName: (cox) => const MultyScreen(),
           ChannelsMultyScreen.roudName: (cox) => const ChannelsMultyScreen(),

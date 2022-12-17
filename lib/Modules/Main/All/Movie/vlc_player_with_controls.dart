@@ -286,7 +286,7 @@ class VlcPlayerWithControlsState extends State<VlcPlayerWithControls>
                 Center(
                   child: VlcPlayer(
                     controller: _controller!,
-                    aspectRatio: 16 / 9,
+                    aspectRatio: 16 / 5,
                     placeholder:
                         const Center(child: CircularProgressIndicator()),
                   ),

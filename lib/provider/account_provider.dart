@@ -1,0 +1,103 @@
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../Models/movie_data.dart';
+import '../Models/user_data.dart';
+import '../Models/vod_categories.dart';
+import '../api/data/User/add_user_api.dart';
+import '../api/data/User/get_data_api.dart';
+import '../utils/failure.dart';
+
+final accountProvider =
+    ChangeNotifierProvider<AccountProvider>((ref) => AccountProvider());
+
+class AccountProvider with ChangeNotifier {
+  String userUrl = "";
+  UserData? userdataModel;
+  Future postLogin({
+    required String baseUrl,
+    required String username,
+    required String password,
+    required String userUrl,
+  }) async {
+    try {
+      final response = await AddUserApi(
+        baseUrl: baseUrl,
+        username: username,
+        password: password,
+      ).fetch();
+
+      this.userUrl = userUrl;
+      log("response $response");
+      // userdataModel?.userInfo.username
+      // setActiveOffers(storeOffers);
+      userdataModel = UserData.fromJson(response);
+      return true;
+    } on Failure {
+      return false;
+    }
+  }
+
+  List<VodCategories> _vodCategories = [];
+  //! create get method for the data object
+  List<VodCategories>? get getVodCategoriesList => _vodCategories;
+  void setAllMovieList(List<VodCategories> vod) {
+    _vodCategories = vod;
+    notifyListeners();
+  }
+
+  //------
+  List<AllMovie> _allMovie = [];
+  //! create get method for the data object
+  List<AllMovie>? get getAllMovieist => _allMovie;
+  void setMovieList(List<AllMovie> vod) {
+    _allMovie = vod;
+    notifyListeners();
+  }
+
+  Future getUserDataByAction(
+      {required String url, required String action}) async {
+    try {
+      final response = await GetUserDataByAction(url: url).fetch();
+
+      //userUrl = userUrl;
+      log("response $response");
+      // response as list dynamic to list  of VodCategories
+      var data = response as List<dynamic>;
+      List<VodCategories> vodCategories =
+          data.map((e) => VodCategories.fromJson(e)).toList();
+
+      setAllMovieList(vodCategories);
+      // userdataModel?.userInfo.username
+      // setActiveOffers(storeOffers);
+      // userdataModel = UserData.fromJson(response);
+      return true;
+    } on Failure {
+      return false;
+    }
+  }
+
+  Future getUserDataByCateg(
+      {required String url, required String action}) async {
+    try {
+      final response = await GetUserDataByAction(url: url).fetch();
+
+      //userUrl = userUrl;
+      log("response $response");
+      // response as list dynamic to list  of VodCategories
+      var data = response as List<dynamic>;
+      List<AllMovie> vodCategories =
+          data.map((e) => AllMovie.fromJson(e)).toList();
+
+      setMovieList(vodCategories);
+      // userdataModel?.userInfo.username
+      // setActiveOffers(storeOffers);
+      // userdataModel = UserData.fromJson(response);
+      return true;
+    } on Failure {
+      return false;
+    }
+  }
+}

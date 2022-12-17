@@ -2,15 +2,12 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:my_tv_app/Models/data_model.dart';
+import 'package:my_tv_app/Modules/Channels/singel_categ.dart';
+import 'package:my_tv_app/provider/account_provider.dart';
 import 'package:sizer/sizer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../provider/date_provider.dart';
 import '../../utils/failure.dart';
-import '../Main/All/Movie/movie_list_screen.dart';
 
 final List<Map> myProducts =
     List.generate(1000, (index) => {"id": index, "name": "Product $index"})
@@ -18,13 +15,13 @@ final List<Map> myProducts =
 bool visible = false;
 double width = 206.w;
 double listTypesWidth = 0;
-Color color = Color.fromARGB(255, 255, 229, 150);
+Color color = const Color.fromARGB(255, 255, 229, 150);
 
 class HomeChannelsScreen extends ConsumerStatefulWidget {
-  String category;
+  String action;
   static const roudName = "/HomeChannelsScreen";
 
-  HomeChannelsScreen(this.category, {super.key});
+  HomeChannelsScreen(this.action, {super.key});
 
   @override
   _HomeChannelsScreenState createState() => _HomeChannelsScreenState();
@@ -35,9 +32,11 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
 
   Future _getContentData() async {
     //! get access to the DataProvider Class
-    final dataProv = ref.read(dataProvider);
+    final dataProv = ref.read(accountProvider);
     //! call the getDataRequset method to get the data
-    return await dataProv.getDataRequset();
+    return await dataProv.getUserDataByAction(
+        url: "${dataProv.userUrl}&action=${widget.action}",
+        action: widget.action);
   }
 
   @override
@@ -53,7 +52,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
     });
   }
 
-  int _radioValue = 1;
+  final int _radioValue = 1;
   Color tabColor = Colors.white;
   int tabSelected = 0;
   bool isTap = false;
@@ -69,11 +68,11 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                   context: context,
                   builder: (BuildContext context) {
                     return AlertDialog(
-                      title: Text(
+                      title: const Text(
                         "تأكيد التحديث",
                         textAlign: TextAlign.end,
                       ),
-                      content: Text(
+                      content: const Text(
                         "هل انت متأكد انك تريد تحديث القنوات",
                         textAlign: TextAlign.end,
                       ),
@@ -81,7 +80,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                         Container(
                           color: Colors.red[200],
                           child: TextButton(
-                            child: Text(
+                            child: const Text(
                               "تراجع",
                               style: TextStyle(color: Colors.white),
                             ),
@@ -93,7 +92,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                         Container(
                           color: Colors.green,
                           child: TextButton(
-                            child: Text(
+                            child: const Text(
                               "تحديث",
                               style: TextStyle(color: Colors.white),
                             ),
@@ -111,11 +110,11 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                       context: context,
                       builder: (BuildContext context) {
                         return AlertDialog(
-                          title: Text(
+                          title: const Text(
                             "نمط الترتيب  ",
                             textAlign: TextAlign.end,
                           ),
-                          content: Container(
+                          content: SizedBox(
                             width: 50.w,
                             height: 40.h,
                             child: ListView(
@@ -146,7 +145,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                             Container(
                               color: Colors.red[200],
                               child: TextButton(
-                                child: Text(
+                                child: const Text(
                                   "تراجع",
                                   style: TextStyle(color: Colors.white),
                                 ),
@@ -158,7 +157,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                             Container(
                               color: Colors.green,
                               child: TextButton(
-                                child: Text(
+                                child: const Text(
                                   "تحديث",
                                   style: TextStyle(color: Colors.white),
                                 ),
@@ -213,7 +212,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                 //! we get the data form dataProvider
                 //! and  handle the null value
                 var dataList =
-                    ref.watch(dataProvider).getDataList ?? ChannelData();
+                    ref.watch(accountProvider).getVodCategoriesList ?? [];
                 return SingleChildScrollView(
                   child: Column(
                     children: [
@@ -238,8 +237,8 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                             onTap: () {
                                               Navigator.of(context).pop();
                                             },
-                                            child:
-                                                Icon(Icons.arrow_back_sharp)),
+                                            child: const Icon(
+                                                Icons.arrow_back_sharp)),
                                         SizedBox(
                                           width: 2.w,
                                         ),
@@ -267,7 +266,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                               value: 3,
                                             ),
                                           ],
-                                          icon: Icon(Icons.more_vert),
+                                          icon: const Icon(Icons.more_vert),
 
                                           onChanged: (value) {
                                             _showdropDownMenu(value);
@@ -281,7 +280,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                   ),
                                   Center(
                                     child: Container(
-                                      child: Text('القناة'),
+                                      child: const Text('القناة'),
                                       alignment: Alignment.centerLeft,
                                     ),
                                   ),
@@ -323,22 +322,22 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                           childAspectRatio: 4 / 3,
                                           crossAxisSpacing: 10,
                                           mainAxisSpacing: 20),
-                                  itemCount: dataList.resources?.length ?? 0,
+                                  itemCount: dataList.length,
                                   itemBuilder: (BuildContext ctx, index) {
                                     return GestureDetector(
                                       onTap: () {
-                                        // Navigator.of(context).pushNamed(
-                                        //   MovieListScreen,
-                                        // );
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
                                               builder: (context) =>
-                                                  MovieListScreen(
-                                                    urlink: dataList
-                                                            .resources?[index]
-                                                            .urlLink ??
-                                                        "",
+                                                  SingelCategScreen(
+                                                    action: widget.action ==
+                                                            "get_series_categories"
+                                                        ? "get_series"
+                                                        : "get_vod_streams",
+                                                    id: dataList[index]
+                                                        .categoryId
+                                                        .toString(),
                                                   )),
                                         );
                                       },
@@ -351,16 +350,12 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                                 color: Colors.amber,
                                                 borderRadius:
                                                     BorderRadius.circular(15)),
-                                            child: nameVisible == true
-                                                /* &&
-                                                    dataList.resources?[index]
-                                                            .catgeroy ==
-                                                        widget.category */
-                                                ? Text(dataList
-                                                        .resources?[index]
-                                                        .name ??
-                                                    "")
-                                                : null,
+                                            child: Text(
+                                                // dataList
+                                                //       .resources?[index]
+                                                //       .name ??
+                                                dataList[index].categoryName ??
+                                                    ""),
                                           ),
                                           const Padding(
                                             padding: EdgeInsets.all(8.0),
@@ -386,11 +381,12 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                 width: width / 3.3,
                                 height: 35.7.h,
                                 child: Container(
-                                  color: Color.fromARGB(255, 255, 249, 243),
+                                  color:
+                                      const Color.fromARGB(255, 255, 249, 243),
                                   child: Column(children: [
-                                    Container(
+                                    SizedBox(
                                       height: 4.h,
-                                      child: TextField(
+                                      child: const TextField(
                                         decoration: InputDecoration(
                                           border: OutlineInputBorder(),
                                         ),
