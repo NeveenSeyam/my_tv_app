@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                     Container(
                       width: 30.w,
                       alignment: Alignment.centerLeft,
-                      child: const Text('data'),
+                      child: const Text('home'),
                     ),
                     Image.asset(
                       'assets/iptv.png',

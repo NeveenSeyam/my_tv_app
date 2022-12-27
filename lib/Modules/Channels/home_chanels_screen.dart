@@ -8,13 +8,10 @@ import 'package:sizer/sizer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../utils/failure.dart';
+import '../new_design/movies_screen.dart';
 
-final List<Map> myProducts =
-    List.generate(1000, (index) => {"id": index, "name": "Product $index"})
-        .toList();
 bool visible = false;
 double width = 206.w;
-double listTypesWidth = 0;
 Color color = const Color.fromARGB(255, 255, 229, 150);
 
 class HomeChannelsScreen extends ConsumerStatefulWidget {
@@ -327,19 +324,20 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                     return GestureDetector(
                                       onTap: () {
                                         Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  SingelCategScreen(
-                                                    action: widget.action ==
-                                                            "get_series_categories"
-                                                        ? "get_series"
-                                                        : "get_vod_streams",
-                                                    id: dataList[index]
-                                                        .categoryId
-                                                        .toString(),
-                                                  )),
-                                        );
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) =>
+                                                    MoviesScreen())
+                                            // SingelCategScreen(
+                                            //   action: widget.action ==
+                                            //           "get_series_categories"
+                                            //       ? "get_series"
+                                            //       : "get_vod_streams",
+                                            //   id: dataList[index]
+                                            //       .categoryId
+                                            //       .toString(),
+                                            // )),
+                                            );
                                       },
                                       child: Stack(
                                         children: [
