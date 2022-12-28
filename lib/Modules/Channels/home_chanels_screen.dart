@@ -8,7 +8,7 @@ import 'package:sizer/sizer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../utils/failure.dart';
-import '../new_design/movies_screen.dart';
+import '../new_design/series_screen.dart';
 
 bool visible = false;
 double width = 206.w;
@@ -327,7 +327,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                             context,
                                             MaterialPageRoute(
                                                 builder: (context) =>
-                                                    MoviesScreen())
+                                                    SeriesScreen())
                                             // SingelCategScreen(
                                             //   action: widget.action ==
                                             //           "get_series_categories"

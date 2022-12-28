@@ -11,10 +11,12 @@ class AllMovie {
   dynamic? containerExtension;
   dynamic customSid;
   dynamic? directSource;
+  dynamic? seriesId;
 
   AllMovie(
       {this.num,
       this.name,
+      this.seriesId,
       this.streamType,
       this.streamId,
       this.streamIcon,
@@ -29,6 +31,7 @@ class AllMovie {
   AllMovie.fromJson(Map<String, dynamic> json) {
     num = json['num'];
     name = json['name'];
+    seriesId = json['series_id'];
     streamType = json['stream_type'];
     streamId = json['stream_id'];
     streamIcon = json['stream_icon'];

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
 
@@ -56,7 +54,7 @@ class _MoviesScreenState extends ConsumerState<MoviesScreen> {
       child: Scaffold(
         body: Column(
           children: [
-            Container(
+            SizedBox(
               width: double.infinity,
               height: 5.h,
               child: Consumer(
@@ -97,15 +95,23 @@ class _MoviesScreenState extends ConsumerState<MoviesScreen> {
                             return Padding(
                               padding: EdgeInsets.all(0.5.w),
                               child: GestureDetector(
-                                onTap: () {
+                                onTap: () async {
                                   id = dataList[index].categoryId.toString();
                                   print(id);
+
+                                  final dataProv = ref.read(accountProvider);
+                                  //! call the getDataRequset method to get the data
+                                  await dataProv.getSiresDataByAction(
+                                      url:
+                                          "${dataProv.userUrl}&action=get_series_info&series_id=$id",
+                                      action: widget.action);
                                 },
                                 child: Container(
                                   width: 35.w,
                                   height: 5.h,
                                   decoration: BoxDecoration(
-                                      color: Color.fromARGB(255, 255, 213, 0),
+                                      color: const Color.fromARGB(
+                                          255, 255, 213, 0),
                                       borderRadius: BorderRadius.circular(15)),
                                   child: Padding(
                                     padding: EdgeInsets.all(1.w),
@@ -173,7 +179,8 @@ class _MoviesScreenState extends ConsumerState<MoviesScreen> {
                                 width: 35.w,
                                 height: 5.h,
                                 decoration: BoxDecoration(
-                                    color: Color.fromARGB(255, 255, 213, 0),
+                                    color:
+                                        const Color.fromARGB(255, 255, 213, 0),
                                     borderRadius: BorderRadius.circular(15)),
                                 child: Padding(
                                   padding: EdgeInsets.all(1.w),
