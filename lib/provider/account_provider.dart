@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:my_tv_app/Models/stream.dart';
 
 import '../Models/movie_data.dart';
 import '../Models/serise_info.dart';
@@ -49,6 +50,14 @@ class AccountProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  List<StreamingModel> _streamingModel = [];
+  //! create get method for the data object
+  List<StreamingModel>? get getStreamingModelList => _streamingModel;
+  void setStreamingModel(List<StreamingModel> vod) {
+    _streamingModel = vod;
+    notifyListeners();
+  }
+
   //------
   List<AllMovie> _allMovie = [];
   //! create get method for the data object
@@ -77,6 +86,50 @@ class AccountProvider with ChangeNotifier {
   }
 
   Future getUserDataByAction(
+      {required String url, required String action}) async {
+    try {
+      final response = await GetUserDataByAction(url: url).fetch();
+
+      //userUrl = userUrl;
+      log("response $response");
+      // response as list dynamic to list  of VodCategories
+      var data = response as List<dynamic>;
+      List<VodCategories> vodCategories =
+          data.map((e) => VodCategories.fromJson(e)).toList();
+
+      setAllMovieList(vodCategories);
+      // userdataModel?.userInfo.username
+      // setActiveOffers(storeOffers);
+      // userdataModel = UserData.fromJson(response);
+      return true;
+    } on Failure {
+      return false;
+    }
+  }
+
+  Future getStreamDataByAction(
+      {required String url, required String action}) async {
+    try {
+      final response = await GetUserDataByAction(url: url).fetch();
+
+      //userUrl = userUrl;
+      log("response $response");
+      // response as list dynamic to list  of VodCategories
+      var data = response as List<dynamic>;
+      List<StreamingModel> vodCategories =
+          data.map((e) => StreamingModel.fromJson(e)).toList();
+
+      setStreamingModel(vodCategories);
+      // userdataModel?.userInfo.username
+      // setActiveOffers(storeOffers);
+      // userdataModel = UserData.fromJson(response);
+      return true;
+    } on Failure {
+      return false;
+    }
+  }
+
+  Future getMoviesDataByAction(
       {required String url, required String action}) async {
     try {
       final response = await GetUserDataByAction(url: url).fetch();

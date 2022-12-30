@@ -357,12 +357,16 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
 
                                         print(
                                             "$getHostFormUrl/${dataList[index].streamType}/$username/$password/${dataList[index].streamId}.mp4");
-
+//http://7a7a-m3u.live:8880/abuelabed/0599509998/27107
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
                                               builder: (context) => ChannelView(
-                                                    "$getHostFormUrl/${dataList[index].streamType}/$username/$password/${dataList[index].streamId}.mp4",
+                                                    dataList[index]
+                                                                .streamType ==
+                                                            "live"
+                                                        ? "$getHostFormUrl/$username/$password/${dataList[index].streamId}"
+                                                        : "$getHostFormUrl/${dataList[index].streamType}/$username/$password/${dataList[index].streamId}.mp4",
                                                   )),
                                         );
                                       },

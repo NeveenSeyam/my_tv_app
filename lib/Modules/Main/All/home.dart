@@ -238,7 +238,7 @@ class HomeScreen extends StatelessWidget {
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
-                                  HomeChannelsScreen("get_live_streams")),
+                                  HomeChannelsScreen("get_live_categories")),
                         );
                       },
                       child: CustomContainerRadious(

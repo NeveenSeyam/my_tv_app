@@ -323,21 +323,50 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                   itemBuilder: (BuildContext ctx, index) {
                                     return GestureDetector(
                                       onTap: () {
-                                        Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) =>
-                                                    SeriesScreen())
-                                            // SingelCategScreen(
-                                            //   action: widget.action ==
-                                            //           "get_series_categories"
-                                            //       ? "get_series"
-                                            //       : "get_vod_streams",
-                                            //   id: dataList[index]
-                                            //       .categoryId
-                                            //       .toString(),
-                                            // )),
-                                            );
+                                        if (widget.action ==
+                                            'get_vod_categories') {
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      SingelCategScreen(
+                                                        action:
+                                                            "get_vod_streams",
+                                                        id: dataList[index]
+                                                            .categoryId
+                                                            .toString(),
+                                                      )));
+                                        } else if (widget.action ==
+                                            'get_series_categories') {
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      SeriesScreen())
+                                              // SingelCategScreen(
+                                              //   action: widget.action ==
+                                              //           "get_series_categories"
+                                              //       ? "get_series"
+                                              //       : "get_vod_streams",
+                                              //   id: dataList[index]
+                                              //       .categoryId
+                                              //       .toString(),
+                                              // )),
+                                              );
+                                        } else if (widget.action ==
+                                            'get_live_categories') {
+                                          Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      SingelCategScreen(
+                                                        action:
+                                                            "get_live_streams",
+                                                        id: dataList[index]
+                                                            .categoryId
+                                                            .toString(),
+                                                      )));
+                                        }
                                       },
                                       child: Stack(
                                         children: [
