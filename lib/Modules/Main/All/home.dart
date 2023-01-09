@@ -3,9 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:my_tv_app/Modules/Channels/home_chanels_screen.dart';
 import 'package:my_tv_app/Modules/Main/All/Settings/settings_screen.dart';
 import 'package:my_tv_app/Modules/Main/All/multyScreen/multy_screen.dart';
+import 'package:my_tv_app/Modules/Main/All/user_data_screen.dart';
+import 'package:my_tv_app/Modules/Main/UsersList/Users_list.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../Wedgits/CustomContainerRadious.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   String url;
@@ -30,262 +33,352 @@ class HomeScreen extends StatelessWidget {
         },
         child: SafeArea(
           child: Scaffold(
+              backgroundColor: Color.fromARGB(255, 123, 202, 245),
               body: Column(
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.w),
-                alignment: Alignment.centerLeft,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      width: 50.w,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: const [
-                          Icon(Icons.people),
-                          Icon(Icons.video_camera_back),
-                          Icon(Icons.person),
-                          Icon(Icons.notifications),
-                          Icon(Icons.lock),
-                          Icon(Icons.search),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      width: 30.w,
-                      alignment: Alignment.centerLeft,
-                      child: const Text('home'),
-                    ),
-                    Image.asset(
-                      'assets/iptv.png',
-                      width: 20.w,
-                      fit: BoxFit.fill,
-                    ),
-                  ],
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Padding(
-                    padding: EdgeInsets.all(5.w),
-                    child: SizedBox(
-                      width: 130.w,
-                      child: Column(
-                        children: [
-                          Row(
+                  Container(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.w),
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(
+                          width: 50.w,
+                          child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               GestureDetector(
+                                child: Icon(Icons.people),
                                 onTap: () {
-                                  // Navigator.of(context)
-                                  //     .pushNamed(HomeChannelsScreen.roudName);
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                         builder: (context) =>
-                                            HomeChannelsScreen(
-                                                "get_vod_categories")),
+                                            UsersListScreen()),
                                   );
                                 },
-                                child: CustomContainerRadious(
-                                    width: 62.w,
-                                    height: 22.h,
-                                    gradient: const LinearGradient(
-                                      begin: Alignment.centerLeft,
-                                      end: Alignment.centerRight,
-                                      colors: [
-                                        Color(0xff9942B7),
-                                        Color(0xff5C8AD7),
-                                      ],
-                                    ),
-                                    child: Center(
-                                        child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Image.asset(
-                                          'assets/movie.png',
-                                          width: 100,
-                                          fit: BoxFit.fill,
-                                        ),
-                                        SizedBox(
-                                          height: 1.w,
-                                        ),
-                                        Text(
-                                          ' افلام ',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12.sp,
-                                              fontWeight: FontWeight.bold),
-                                        )
-                                      ],
-                                    ))),
                               ),
                               GestureDetector(
+                                child: Icon(Icons.video_camera_back),
+                                onTap: () {},
+                              ),
+                              GestureDetector(
+                                child: Icon(Icons.person),
                                 onTap: () {
-                                  // Navigator.of(context)
-                                  //     .pushNamed(HomeChannelsScreen.roudName);
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => UserDataScreen()),
+                                  );
+                                },
+                              ),
+                              GestureDetector(
+                                child: Icon(Icons.notifications),
+                                onTap: () {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                         builder: (context) =>
-                                            HomeChannelsScreen(
-                                                "get_series_categories")),
+                                            NotificationScreen()),
                                   );
                                 },
-                                child: CustomContainerRadious(
-                                    width: 62.w,
-                                    height: 22.h,
-                                    gradient: const LinearGradient(
-                                      begin: Alignment.centerLeft,
-                                      end: Alignment.centerRight,
-                                      colors: [
-                                        Color(0xffC83349),
-                                        Color(0xffE08B3A),
-                                      ],
-                                    ),
-                                    child: Center(
-                                        child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Image.asset(
-                                          'assets/series.png',
-                                          width: 100,
-                                          fit: BoxFit.fill,
-                                        ),
-                                        SizedBox(
-                                          height: 1.w,
-                                        ),
-                                        Text(
-                                          'مسلسلات ',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12.sp,
-                                              fontWeight: FontWeight.bold),
-                                        )
-                                      ],
-                                    ))),
+                              ),
+                              GestureDetector(
+                                child: Icon(Icons.lock),
+                                onTap: () {
+                                  iconOnTap(context, 'قفل');
+                                },
+                              ),
+                              GestureDetector(
+                                child: Icon(Icons.search),
+                                onTap: () {
+                                  iconOnTap(context, 'بحث');
+                                },
                               ),
                             ],
                           ),
-                          SizedBox(
-                            height: 1.h,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              GestureDetector(
-                                onTap: () {
-                                  Navigator.of(context)
-                                      .pushNamed(SettingsScreen.roudName);
-                                },
-                                child: CustomContainerRadious(
-                                  color: const Color(0xff73AC87),
-                                  child: const Center(
-                                    child: Text(
-                                      'الإعدادات',
-                                      style: TextStyle(color: Colors.white),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  Navigator.of(context)
-                                      .pushNamed(MultyScreen.roudName);
-                                },
-                                child: CustomContainerRadious(
-                                  color: const Color(0xff73AC87),
-                                  child: const Center(
-                                    child: Text(
-                                      'شاشة متعددة',
-                                      style: TextStyle(color: Colors.white),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  Navigator.of(context)
-                                      .pushNamed(SettingsScreen.roudName);
-                                },
-                                child: CustomContainerRadious(
-                                  color: const Color(0xff73AC87),
-                                  child: const Center(
-                                      child: Text(
-                                    'البث المباشر مع دليل البرامج التلفزيونية',
-                                    style: TextStyle(color: Colors.white),
-                                    textAlign: TextAlign.center,
-                                  )),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                        ),
+                        Container(
+                          width: 30.w,
+                          alignment: Alignment.centerLeft,
+                          child: const Text('home'),
+                        ),
+                        Image.asset(
+                          'assets/iptv.png',
+                          width: 20.w,
+                          fit: BoxFit.fill,
+                        ),
+                      ],
                     ),
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(right: 5.w),
-                    child: GestureDetector(
-                      onTap: () {
-                        // Navigator.of(context)
-                        //     .pushNamed(HomeChannelsScreen.roudName);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) =>
-                                  HomeChannelsScreen("get_live_categories")),
-                        );
-                      },
-                      child: CustomContainerRadious(
-                        width: 65.w,
-                        height: 28.h,
-                        gradient: const LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0xff36CD9C),
-                            Color(0xff3F3DE9),
-                          ],
-                        ),
-                        child: Center(
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(5.w),
+                        child: SizedBox(
+                          width: 130.w,
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Image.asset(
-                                'assets/television.png',
-                                width: 120,
-                                fit: BoxFit.fill,
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      // Navigator.of(context)
+                                      //     .pushNamed(HomeChannelsScreen.roudName);
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                HomeChannelsScreen(
+                                                    "get_vod_categories")),
+                                      );
+                                    },
+                                    child: CustomContainerRadious(
+                                        width: 62.w,
+                                        height: 22.h,
+                                        gradient: const LinearGradient(
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.centerRight,
+                                          colors: [
+                                            Color(0xff9942B7),
+                                            Color(0xff5C8AD7),
+                                          ],
+                                        ),
+                                        child: Center(
+                                            child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Image.asset(
+                                              'assets/movie.png',
+                                              width: 100,
+                                              fit: BoxFit.fill,
+                                            ),
+                                            SizedBox(
+                                              height: 1.w,
+                                            ),
+                                            Text(
+                                              ' افلام ',
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.bold),
+                                            )
+                                          ],
+                                        ))),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      // Navigator.of(context)
+                                      //     .pushNamed(HomeChannelsScreen.roudName);
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                HomeChannelsScreen(
+                                                    "get_series_categories")),
+                                      );
+                                    },
+                                    child: CustomContainerRadious(
+                                        width: 62.w,
+                                        height: 22.h,
+                                        gradient: const LinearGradient(
+                                          begin: Alignment.centerLeft,
+                                          end: Alignment.centerRight,
+                                          colors: [
+                                            Color(0xffC83349),
+                                            Color(0xffE08B3A),
+                                          ],
+                                        ),
+                                        child: Center(
+                                            child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Image.asset(
+                                              'assets/series.png',
+                                              width: 100,
+                                              fit: BoxFit.fill,
+                                            ),
+                                            SizedBox(
+                                              height: 1.w,
+                                            ),
+                                            Text(
+                                              'مسلسلات ',
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 12.sp,
+                                                  fontWeight: FontWeight.bold),
+                                            )
+                                          ],
+                                        ))),
+                                  ),
+                                ],
                               ),
                               SizedBox(
-                                height: 1.w,
+                                height: 1.h,
                               ),
-                              Text(
-                                'تلفزيون مباشر',
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.bold),
-                              )
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.of(context)
+                                          .pushNamed(SettingsScreen.roudName);
+                                    },
+                                    child: CustomContainerRadious(
+                                      color: const Color(0xff73AC87),
+                                      child: const Center(
+                                        child: Text(
+                                          'الإعدادات',
+                                          style: TextStyle(color: Colors.white),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.of(context)
+                                          .pushNamed(MultyScreen.roudName);
+                                    },
+                                    child: CustomContainerRadious(
+                                      color: const Color(0xff73AC87),
+                                      child: const Center(
+                                        child: Text(
+                                          'شاشة متعددة',
+                                          style: TextStyle(color: Colors.white),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      Navigator.of(context)
+                                          .pushNamed(SettingsScreen.roudName);
+                                    },
+                                    child: CustomContainerRadious(
+                                      color: const Color(0xff73AC87),
+                                      child: const Center(
+                                          child: Text(
+                                        'البث المباشر مع دليل البرامج التلفزيونية',
+                                        style: TextStyle(color: Colors.white),
+                                        textAlign: TextAlign.center,
+                                      )),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
                         ),
                       ),
-                    ),
+                      Padding(
+                        padding: EdgeInsets.only(right: 5.w),
+                        child: GestureDetector(
+                          onTap: () {
+                            // Navigator.of(context)
+                            //     .pushNamed(HomeChannelsScreen.roudName);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => HomeChannelsScreen(
+                                      "get_live_categories")),
+                            );
+                          },
+                          child: CustomContainerRadious(
+                            width: 65.w,
+                            height: 28.h,
+                            gradient: const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0xff36CD9C),
+                                Color(0xff3F3DE9),
+                              ],
+                            ),
+                            child: Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    'assets/television.png',
+                                    width: 120,
+                                    fit: BoxFit.fill,
+                                  ),
+                                  SizedBox(
+                                    height: 1.w,
+                                  ),
+                                  Text(
+                                    'تلفزيون مباشر',
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.bold),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
+                  Container(
+                    alignment: Alignment.centerLeft,
+                    padding: EdgeInsets.symmetric(horizontal: 10.w),
+                    child: const Text('User : UserName'),
+                  )
                 ],
-              ),
-              Container(
-                alignment: Alignment.centerLeft,
-                padding: EdgeInsets.symmetric(horizontal: 10.w),
-                child: const Text('User : UserName'),
-              )
-            ],
-          )),
+              )),
         ));
+  }
+
+  void iconOnTap(BuildContext context, String text) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            text,
+            textAlign: TextAlign.end,
+          ),
+          content: const Text(
+            "تحتاج للاشتراك في iptv primeuiom للحصول على هذه المميزات",
+            textAlign: TextAlign.end,
+          ),
+          actions: <Widget>[
+            Container(
+              color: Colors.red[200],
+              child: TextButton(
+                child: const Text(
+                  "تم",
+                  style: TextStyle(color: Colors.white),
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ),
+            Container(
+              color: Colors.green,
+              child: TextButton(
+                child: const Text(
+                  "اشتراك",
+                  style: TextStyle(color: Colors.white),
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 }

@@ -31,10 +31,6 @@ class _LodingUserChanelsScreen extends State<LodingUserChanelsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitUp,
-    ]);
     return SafeArea(
       child: Scaffold(
           body: Center(

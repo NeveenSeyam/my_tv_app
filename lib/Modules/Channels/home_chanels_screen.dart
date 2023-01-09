@@ -181,6 +181,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
     ]);
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Color.fromARGB(255, 192, 233, 255),
         body: Consumer(
           builder: (context, ref, child) => FutureBuilder(
             //! we use the future we created in the initState to get the data
@@ -408,8 +409,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                 width: width / 3.3,
                                 height: 35.7.h,
                                 child: Container(
-                                  color:
-                                      const Color.fromARGB(255, 255, 249, 243),
+                                  color: Color.fromARGB(255, 192, 233, 255),
                                   child: Column(children: [
                                     SizedBox(
                                       height: 4.h,
