@@ -19,8 +19,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     SystemChrome.setPreferredOrientations([
-      DeviceOrientation.landscapeRight,
-      DeviceOrientation.landscapeRight,
+      DeviceOrientation.landscapeLeft,
+      // DeviceOrientation.landscapeRight,
     ]);
     return WillPopScope(
         onWillPop: () {
@@ -33,7 +33,7 @@ class HomeScreen extends StatelessWidget {
         },
         child: SafeArea(
           child: Scaffold(
-              backgroundColor: Color.fromARGB(255, 123, 202, 245),
+              backgroundColor: Color.fromARGB(255, 108, 57, 93),
               body: Column(
                 children: [
                   Container(
@@ -87,13 +87,13 @@ class HomeScreen extends StatelessWidget {
                               GestureDetector(
                                 child: Icon(Icons.lock),
                                 onTap: () {
-                                  iconOnTap(context, 'قفل');
+                                  iconOnTap(context, 'louck');
                                 },
                               ),
                               GestureDetector(
                                 child: Icon(Icons.search),
                                 onTap: () {
-                                  iconOnTap(context, 'بحث');
+                                  iconOnTap(context, 'searsh');
                                 },
                               ),
                             ],
@@ -102,7 +102,11 @@ class HomeScreen extends StatelessWidget {
                         Container(
                           width: 30.w,
                           alignment: Alignment.centerLeft,
-                          child: const Text('home'),
+                          child: Text(
+                            'Home Page',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 16.sp),
+                          ),
                         ),
                         Image.asset(
                           'assets/iptv.png',
@@ -115,6 +119,55 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      Padding(
+                        padding: EdgeInsets.only(right: 5.w),
+                        child: GestureDetector(
+                          onTap: () {
+                            // Navigator.of(context)
+                            //     .pushNamed(HomeChannelsScreen.roudName);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => HomeChannelsScreen(
+                                      "get_live_categories")),
+                            );
+                          },
+                          child: CustomContainerRadious(
+                            width: 65.w,
+                            height: 28.h,
+                            gradient: const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0xff36CD9C),
+                                Color(0xff3F3DE9),
+                              ],
+                            ),
+                            child: Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    'assets/television.png',
+                                    width: 120,
+                                    fit: BoxFit.fill,
+                                  ),
+                                  SizedBox(
+                                    height: 1.w,
+                                  ),
+                                  Text(
+                                    ' Live TV',
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12.sp,
+                                        fontWeight: FontWeight.bold),
+                                  )
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                       Padding(
                         padding: EdgeInsets.all(5.w),
                         child: SizedBox(
@@ -162,12 +215,12 @@ class HomeScreen extends StatelessWidget {
                                               height: 1.w,
                                             ),
                                             Text(
-                                              ' افلام ',
+                                              ' Movies ',
                                               style: TextStyle(
                                                   color: Colors.white,
                                                   fontSize: 12.sp,
                                                   fontWeight: FontWeight.bold),
-                                            )
+                                            ),
                                           ],
                                         ))),
                                   ),
@@ -208,7 +261,7 @@ class HomeScreen extends StatelessWidget {
                                               height: 1.w,
                                             ),
                                             Text(
-                                              'مسلسلات ',
+                                              'Series ',
                                               style: TextStyle(
                                                   color: Colors.white,
                                                   fontSize: 12.sp,
@@ -235,7 +288,7 @@ class HomeScreen extends StatelessWidget {
                                       color: const Color(0xff73AC87),
                                       child: const Center(
                                         child: Text(
-                                          'الإعدادات',
+                                          'Settings',
                                           style: TextStyle(color: Colors.white),
                                         ),
                                       ),
@@ -250,7 +303,7 @@ class HomeScreen extends StatelessWidget {
                                       color: const Color(0xff73AC87),
                                       child: const Center(
                                         child: Text(
-                                          'شاشة متعددة',
+                                          'Multi Screen ',
                                           style: TextStyle(color: Colors.white),
                                         ),
                                       ),
@@ -265,7 +318,7 @@ class HomeScreen extends StatelessWidget {
                                       color: const Color(0xff73AC87),
                                       child: const Center(
                                           child: Text(
-                                        'البث المباشر مع دليل البرامج التلفزيونية',
+                                        'Live broadcast with TV program guide',
                                         style: TextStyle(color: Colors.white),
                                         textAlign: TextAlign.center,
                                       )),
@@ -274,55 +327,6 @@ class HomeScreen extends StatelessWidget {
                                 ],
                               ),
                             ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(right: 5.w),
-                        child: GestureDetector(
-                          onTap: () {
-                            // Navigator.of(context)
-                            //     .pushNamed(HomeChannelsScreen.roudName);
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => HomeChannelsScreen(
-                                      "get_live_categories")),
-                            );
-                          },
-                          child: CustomContainerRadious(
-                            width: 65.w,
-                            height: 28.h,
-                            gradient: const LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color(0xff36CD9C),
-                                Color(0xff3F3DE9),
-                              ],
-                            ),
-                            child: Center(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Image.asset(
-                                    'assets/television.png',
-                                    width: 120,
-                                    fit: BoxFit.fill,
-                                  ),
-                                  SizedBox(
-                                    height: 1.w,
-                                  ),
-                                  Text(
-                                    'تلفزيون مباشر',
-                                    style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 12.sp,
-                                        fontWeight: FontWeight.bold),
-                                  )
-                                ],
-                              ),
-                            ),
                           ),
                         ),
                       ),
@@ -345,36 +349,43 @@ class HomeScreen extends StatelessWidget {
         return AlertDialog(
           title: Text(
             text,
-            textAlign: TextAlign.end,
+            textAlign: TextAlign.start,
           ),
           content: const Text(
-            "تحتاج للاشتراك في iptv primeuiom للحصول على هذه المميزات",
-            textAlign: TextAlign.end,
+            'You need to purchase a Premium subscription to take advantage of these features',
+            textAlign: TextAlign.start,
           ),
           actions: <Widget>[
-            Container(
-              color: Colors.red[200],
-              child: TextButton(
-                child: const Text(
-                  "تم",
-                  style: TextStyle(color: Colors.white),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Container(
+                  width: 40.w,
+                  color: Colors.red[200],
+                  child: TextButton(
+                    child: const Text(
+                      "done",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
                 ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
-            ),
-            Container(
-              color: Colors.green,
-              child: TextButton(
-                child: const Text(
-                  "اشتراك",
-                  style: TextStyle(color: Colors.white),
+                Container(
+                  width: 40.w,
+                  color: Colors.green,
+                  child: TextButton(
+                    child: const Text(
+                      "subscription",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
                 ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-              ),
+              ],
             ),
           ],
         );

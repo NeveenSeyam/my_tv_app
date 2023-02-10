@@ -25,11 +25,14 @@ class _LogoScreenState extends State<LogoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.landscapeLeft,
+    ]);
     return SafeArea(
       child: Scaffold(
           body: Center(
         child: Image.asset(
-          'assets/logo.png',
+          'assets/splashsc.png',
           width: double.infinity,
           fit: BoxFit.fill,
         ),

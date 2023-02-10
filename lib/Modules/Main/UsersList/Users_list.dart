@@ -18,9 +18,9 @@ class UsersListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromARGB(255, 192, 233, 255),
+        backgroundColor: Color.fromARGB(255, 35, 24, 37),
         appBar: AppBar(
-          backgroundColor: Color.fromARGB(255, 192, 233, 255),
+          backgroundColor: Color.fromARGB(255, 133, 108, 137),
           leading: Padding(
             padding: const EdgeInsets.all(10.0),
             child: GestureDetector(
@@ -30,7 +30,7 @@ class UsersListScreen extends StatelessWidget {
               child: Center(
                 child: Text(
                   '+',
-                  style: TextStyle(color: Colors.orange, fontSize: 15.sp),
+                  style: TextStyle(color: Colors.white, fontSize: 15.sp),
                 ),
               ),
             ),
@@ -39,8 +39,8 @@ class UsersListScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(
-                'المستخدمين',
-                style: TextStyle(color: Colors.orange, fontSize: 12.sp),
+                'users list',
+                style: TextStyle(color: Colors.white, fontSize: 12.sp),
               ),
             ),
           ],
@@ -57,7 +57,7 @@ class UsersListScreen extends StatelessWidget {
                     height: 10.h,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(15),
-                        border: Border.all(color: Colors.blue)),
+                        border: Border.all(color: Colors.black)),
                     child: Padding(
                       padding: EdgeInsets.all(1.h),
                       child: GestureDetector(
@@ -69,16 +69,18 @@ class UsersListScreen extends StatelessWidget {
                           );
                         },
                         child: ListTile(
-                          title: Text(
-                            '${entries[index]}  اسم المستخدم   ',
-                            textAlign: TextAlign.end,
+                          title: Text('username  ${entries[index]} ',
+                              textAlign: TextAlign.start,
+                              style: TextStyle(color: Colors.white)),
+                          subtitle: Text(
+                            'link  ${entries[index]}          ',
+                            style: TextStyle(color: Colors.white),
+                            textAlign: TextAlign.start,
                           ),
-                          subtitle: Text('${entries[index]}   رابط العمل      ',
-                              textAlign: TextAlign.end),
-                          trailing: Image.asset(
+                          leading: Image.asset(
                             'assets/rec.png',
                             width: 20.w,
-                            height: 18.w,
+                            height: 30.w,
                             fit: BoxFit.fill,
                           ),
                         ),
@@ -86,7 +88,7 @@ class UsersListScreen extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: 2.h,
+                    height: 1.h,
                   )
                 ],
               );

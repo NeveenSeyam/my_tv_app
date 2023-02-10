@@ -35,7 +35,7 @@ class _LodingUserChanelsScreen extends State<LodingUserChanelsScreen> {
       child: Scaffold(
           body: Center(
         child: Image.asset(
-          'assets/loading.png',
+          'assets/load.png',
           width: double.infinity,
           fit: BoxFit.fill,
         ),

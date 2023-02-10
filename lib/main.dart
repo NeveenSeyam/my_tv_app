@@ -53,28 +53,18 @@ class MyApp extends StatelessWidget {
           AllVideoScreen.roudName: (cox) => const AllVideoScreen(),
           LocalFolderView.roudName: (cox) => const LocalFolderView(),
           AllMusicScreen.roudName: (cox) => const AllMusicScreen(),
-          // HomeChannelsScreen.roudName: (cox) => const HomeChannelsScreen(),
           LinkOrChannelsFolder.roudName: (cox) => const LinkOrChannelsFolder(),
           UsersListScreen.roudName: (cox) => const UsersListScreen(),
-          // LodingUserChanelsScreen.roudName: (cox) =>
-          //     const LodingUserChanelsScreen(),
-          // MovieListScreen.roudName: (cox) => MovieListScreen(
-          //       urlink: '',
-          //     ),
           SettingsScreen.roudName: (cox) => const SettingsScreen(),
-          // ignore: equal_keys_in_map
           XtreamCodeLoginScreen.roudName: (cox) =>
               const XtreamCodeLoginScreen(),
           VpnListScreen.roudName: (cox) => const VpnListScreen(),
           VpnCertificationScreen.roudName: (cox) =>
               const VpnCertificationScreen(),
-          // HomeScreen.roudName: (cox) =>  HomeScreen(),
-          // ChannelView.roudName: (cox) => ChannelView(''),
           MultyScreen.roudName: (cox) => const MultyScreen(),
           ChannelsMultyScreen.roudName: (cox) => const ChannelsMultyScreen(),
           FavorateChannelScreen.roudName: (cox) =>
               const FavorateChannelScreen(),
-
           AllChannelScreen.roudName: (cox) => const AllChannelScreen(),
           GeniralSettingScreen.roudName: (cox) => const GeniralSettingScreen(),
           AddCertificationFile.roudName: (cox) => const AddCertificationFile(),

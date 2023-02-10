@@ -71,19 +71,19 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                   builder: (BuildContext context) {
                     return AlertDialog(
                       title: const Text(
-                        "تأكيد التحديث",
-                        textAlign: TextAlign.end,
+                        "Confirm update ",
+                        textAlign: TextAlign.start,
                       ),
                       content: const Text(
-                        "هل انت متأكد انك تريد تحديث القنوات",
-                        textAlign: TextAlign.end,
+                        "Are you sure you need Confirm update",
+                        textAlign: TextAlign.start,
                       ),
                       actions: <Widget>[
                         Container(
                           color: Colors.red[200],
                           child: TextButton(
                             child: const Text(
-                              "تراجع",
+                              "Retreat",
                               style: TextStyle(color: Colors.white),
                             ),
                             onPressed: () {
@@ -95,7 +95,7 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                           color: Colors.green,
                           child: TextButton(
                             child: const Text(
-                              "تحديث",
+                              "Update",
                               style: TextStyle(color: Colors.white),
                             ),
                             onPressed: () {
@@ -113,8 +113,8 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                       builder: (BuildContext context) {
                         return AlertDialog(
                           title: const Text(
-                            "نمط الترتيب  ",
-                            textAlign: TextAlign.end,
+                            "Sort style   ",
+                            textAlign: TextAlign.start,
                           ),
                           content: SizedBox(
                             width: 50.w,
@@ -148,7 +148,7 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                               color: Colors.red[200],
                               child: TextButton(
                                 child: const Text(
-                                  "تراجع",
+                                  "retret",
                                   style: TextStyle(color: Colors.white),
                                 ),
                                 onPressed: () {
@@ -160,7 +160,7 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                               color: Colors.green,
                               child: TextButton(
                                 child: const Text(
-                                  "تحديث",
+                                  "update",
                                   style: TextStyle(color: Colors.white),
                                 ),
                                 onPressed: () {
@@ -186,6 +186,7 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
     ]);
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Color.fromARGB(255, 108, 57, 93),
         body: Consumer(
           builder: (context, ref, child) => FutureBuilder(
             //! we use the future we created in the initState to get the data
@@ -254,16 +255,16 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                                               value: 0,
                                             ),
                                             DropdownMenuItem(
-                                              child: Text('إخفاء اسم  القناة'),
+                                              child: Text('Hide channel name'),
                                               value: 1,
                                             ),
                                             DropdownMenuItem(
                                               child: Text(
-                                                  'تحديث القنوات والأفلام والمسلسلات'),
+                                                  'Update channels, movies and series'),
                                               value: 2,
                                             ),
                                             DropdownMenuItem(
-                                              child: Text('الترتيب'),
+                                              child: Text('sort'),
                                               value: 3,
                                             ),
                                           ],
@@ -281,7 +282,12 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                                   ),
                                   Center(
                                     child: Container(
-                                      child: const Text('القناة'),
+                                      child: Text(
+                                        'channel ',
+                                        style: TextStyle(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.bold),
+                                      ),
                                       alignment: Alignment.centerLeft,
                                     ),
                                   ),
@@ -327,21 +333,6 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                                   itemBuilder: (BuildContext ctx, index) {
                                     return GestureDetector(
                                       onTap: () {
-                                        // Navigator.of(context).pushNamed(
-                                        //   MovieListScreen,
-                                        // );
-                                        // Navigator.push(
-                                        //   context,
-                                        //   MaterialPageRoute(
-                                        //       builder: (context) =>
-                                        //           MovieListScreen(
-                                        //             urlink: dataList
-                                        //                     .resources?[index]
-                                        //                     .urlLink ??
-                                        //                 "",
-                                        //           )),
-                                        // );
-
                                         var url =
                                             ref.read(accountProvider).userUrl;
 
@@ -376,14 +367,44 @@ class _SingelCategScreenState extends ConsumerState<SingelCategScreen> {
                                             height: double.infinity,
                                             alignment: Alignment.center,
                                             decoration: BoxDecoration(
-                                                color: Colors.amber,
+                                                color: Colors.white,
                                                 borderRadius:
                                                     BorderRadius.circular(15)),
-                                            child: Text(
-                                                // dataList
-                                                //       .resources?[index]
-                                                //       .name ??
-                                                dataList[index].name ?? ""),
+                                            child: Image.network(
+                                              // dataList
+                                              //       .resources?[index]
+                                              //       .name ??
+                                              dataList[index].streamIcon ?? "",
+                                              fit: BoxFit.fill,
+                                              width: double.infinity,
+                                            ),
+                                          ),
+                                          Container(
+                                            height: double.infinity,
+                                            alignment: Alignment.bottomCenter,
+                                            decoration: BoxDecoration(
+                                                color: Colors.white
+                                                    .withOpacity(0.3),
+                                                borderRadius:
+                                                    BorderRadius.circular(15)),
+                                            child: Column(
+                                              children: [
+                                                SizedBox(
+                                                  height: 8.h,
+                                                ),
+                                                Container(
+                                                  width: double.infinity,
+                                                  height: 2.h,
+                                                  color: Colors.white,
+                                                  child: Text(
+                                                      // dataList
+                                                      //       .resources?[index]
+                                                      //       .name ??
+                                                      dataList[index].name ??
+                                                          ""),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                           const Padding(
                                             padding: EdgeInsets.all(8.0),

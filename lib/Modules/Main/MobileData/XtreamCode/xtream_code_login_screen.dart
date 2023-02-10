@@ -58,19 +58,25 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: Color.fromARGB(255, 35, 24, 37),
         body: Container(
           width: double.infinity,
-          padding: EdgeInsets.only(top: 6.h),
+          padding: EdgeInsets.only(top: 3.h),
           child: ListView(
+            scrollDirection: Axis.vertical,
             children: [
-              Center(child: Image.asset('assets/iptv.png')),
+              Center(
+                  child: Image.asset(
+                'assets/iptv.png',
+                width: 25.w,
+              )),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
                 child: Text(
-                  'أدخل بيانات الاشتراك الخاصة بك',
-                  textAlign: TextAlign.end,
+                  'Enter your spuscrption data',
+                  textAlign: TextAlign.start,
                   style: TextStyle(
-                      color: Colors.blue[900],
+                      color: Colors.grey,
                       fontSize: 12.sp,
                       fontWeight: FontWeight.bold),
                 ),
@@ -81,11 +87,11 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                 ),
                 child: TextField(
                   controller: anyNameController,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   decoration: InputDecoration(
-                    hintText: 'إكتب اي اسم',
+                    hintText: ' Enter any name ',
                     hintStyle: TextStyle(
-                      color: Colors.blueGrey,
+                      color: Colors.white24,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -102,11 +108,11 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                 ),
                 child: TextField(
                   controller: nameController,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   decoration: InputDecoration(
-                    hintText: '  اسم المستخدم',
+                    hintText: '  user name ',
                     hintStyle: TextStyle(
-                      color: Colors.blueGrey,
+                      color: Colors.white24,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -123,11 +129,11 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                 ),
                 child: TextField(
                   controller: passwordController,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   decoration: InputDecoration(
-                    hintText: ' كلمة السر ',
+                    hintText: ' password  ',
                     hintStyle: TextStyle(
-                      color: Colors.blueGrey,
+                      color: Colors.white24,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -144,11 +150,11 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                 ),
                 child: TextField(
                   controller: serverController,
-                  textAlign: TextAlign.end,
+                  textAlign: TextAlign.start,
                   decoration: InputDecoration(
-                    hintText: 'http://url_here.com:port',
+                    hintText: 'xtreem code :http://url_here.com:port',
                     hintStyle: TextStyle(
-                      color: Colors.blueGrey,
+                      color: Colors.white24,
                     ),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -159,43 +165,57 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
               SizedBox(
                 height: 2.h,
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 5.w,
-                ),
-                child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        color: Colors.blue[900]),
-                    child: TextButton(
-                      onPressed: () {
-                        if (nameController.text.isNotEmpty &&
-                            passwordController.text.isNotEmpty &&
-                            serverController.text.isNotEmpty) {
-                          username = nameController.text;
-                          password = passwordController.text;
-                          baseUrl = serverController.text;
-                          url =
-                              '$baseUrl/player_api.php?username=$username&password=$password';
+              Row(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.w,
+                    ),
+                    child: Container(
+                        width: 60.w,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.green),
+                        child: TextButton(
+                          onPressed: () {
+                            if (nameController.text.isNotEmpty &&
+                                passwordController.text.isNotEmpty &&
+                                serverController.text.isNotEmpty) {
+                              username = nameController.text;
+                              password = passwordController.text;
+                              baseUrl = serverController.text;
+                              url =
+                                  '$baseUrl/player_api.php?username=$username&password=$password';
 
-                          _getContentData(userUrl: url).then((value) {
-                            if (value == true) {
-                              if (ref
-                                      .watch(accountProvider)
-                                      .userdataModel
-                                      ?.userInfo
-                                      ?.auth ==
-                                  1) {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          LodingUserChanelsScreen(url)),
-                                );
-                              }
+                              _getContentData(userUrl: url).then((value) {
+                                if (value == true) {
+                                  if (ref
+                                          .watch(accountProvider)
+                                          .userdataModel
+                                          ?.userInfo
+                                          ?.auth ==
+                                      1) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              LodingUserChanelsScreen(url)),
+                                    );
+                                  }
+                                } else {
+                                  Fluttertoast.showToast(
+                                      msg: "This is not available user",
+                                      toastLength: Toast.LENGTH_SHORT,
+                                      gravity: ToastGravity.CENTER,
+                                      timeInSecForIosWeb: 1,
+                                      backgroundColor: Colors.grey,
+                                      textColor: Colors.white,
+                                      fontSize: 16.0);
+                                }
+                              });
                             } else {
                               Fluttertoast.showToast(
-                                  msg: "This is not available user",
+                                  msg: "fill all fields plz",
                                   toastLength: Toast.LENGTH_SHORT,
                                   gravity: ToastGravity.CENTER,
                                   timeInSecForIosWeb: 1,
@@ -203,78 +223,73 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                                   textColor: Colors.white,
                                   fontSize: 16.0);
                             }
-                          });
-                        } else {
-                          Fluttertoast.showToast(
-                              msg: "fill all fields plz",
-                              toastLength: Toast.LENGTH_SHORT,
-                              gravity: ToastGravity.CENTER,
-                              timeInSecForIosWeb: 1,
-                              backgroundColor: Colors.grey,
-                              textColor: Colors.white,
-                              fontSize: 16.0);
-                        }
-                        // Navigator.of(context)
-                        //     .pushNamed(LodingUserChanelsScreen.roudName);
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(5.0),
-                        child: Text(
-                          'إضافة مستخدم',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10.sp,
+                            // Navigator.of(context)
+                            //     .pushNamed(LodingUserChanelsScreen.roudName);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: Text(
+                              ' add user ',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10.sp,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    )),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
-                child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        color: Colors.blue[900]),
-                    child: TextButton(
-                      onPressed: () {
-                        Navigator.of(context)
-                            .pushNamed(UsersListScreen.roudName);
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(5.0),
-                        child: Text(
-                          ' قائمة المستخدمين',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10.sp,
+                        )),
+                  ),
+                  Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 5.w, vertical: 2.h),
+                    child: Container(
+                        width: 60.w,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.orange),
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(context)
+                                .pushNamed(UsersListScreen.roudName);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: Text(
+                              ' users screen ',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10.sp,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    )),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 5.w,
-                ),
-                child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        color: Colors.blue[900]),
-                    child: TextButton(
-                      onPressed: () {
-                        Navigator.of(context).pushNamed(VpnListScreen.roudName);
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.all(5.0),
-                        child: Text(
-                          '  vpn   اتصال ',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10.sp,
+                        )),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 5.w,
+                    ),
+                    child: Container(
+                        width: 60.w,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15),
+                            color: Colors.blueAccent),
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.of(context)
+                                .pushNamed(VpnListScreen.roudName);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(5.0),
+                            child: Text(
+                              '  vpn connect ',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10.sp,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    )),
+                        )),
+                  ),
+                ],
               ),
             ],
           ),

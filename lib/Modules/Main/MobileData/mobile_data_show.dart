@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:my_tv_app/Modules/Channels/home_chanels_screen.dart';
 import 'package:sizer/sizer.dart';
 
 import '../login_type.dart';
@@ -16,58 +17,85 @@ class MobileDataShow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(
-      //   title: const Center(
-      //     child: Text(
-      //       'MyTv',
-      //       style: TextStyle(color: Colors.orange),
-      //     ),
-      //   ),
-      //   backgroundColor: const Color.fromARGB(255, 249, 249, 239),
-      //   elevation: 0,
-      // ),
-
-      body: Container(
-        // alignment: Alignment.center,
-        margin: EdgeInsets.all(3.w),
-        child: ListView(children: [
-          Image.asset('assets/iptv.png'),
-          CustomButton(
-            'مكتبة الفيديو',
-            (() {
-              Navigator.of(context).pushNamed(
-                AllVideoScreen.roudName,
-              );
-            }),
+      backgroundColor: Color.fromARGB(255, 35, 24, 37),
+      body: Column(
+        children: [
+          Image.asset(
+            'assets/iptv.png',
+            height: 7.h,
+            width: 30.w,
           ),
-          SizedBox(
-            height: 3.h,
+          Expanded(
+            child: Container(
+              color: Color.fromARGB(255, 208, 208, 208).withOpacity(0.4),
+              height: 20.h,
+              // alignment: Alignment.center,
+              margin: EdgeInsets.all(4.w),
+              child: ListView(children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Container(
+                      width: 100.w,
+                      height: 7.h,
+                      child: CustomButton(
+                        ' video library ',
+                        (() {
+                          Navigator.of(context).pushNamed(
+                            AllVideoScreen.roudName,
+                          );
+                        }),
+                        Colors.orange.withOpacity(0.7),
+                      ),
+                    ),
+                    Container(
+                      width: 100.w,
+                      height: 7.h,
+                      child: CustomButton(
+                        ' music laibrary ',
+                        (() {
+                          Navigator.of(context)
+                              .pushNamed(AllMusicScreen.roudName);
+                        }),
+                        Colors.green.withOpacity(0.7),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 3.h,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SizedBox(
+                      height: 7.h,
+                      width: 100.w,
+                      child: CustomButton(
+                        'run local folder',
+                        (() {
+                          Navigator.of(context)
+                              .pushNamed(LocalFolderView.roudName);
+                        }),
+                        Colors.purple.withOpacity(0.7),
+                      ),
+                    ),
+                  ],
+                ),
+              ]),
+            ),
           ),
-          CustomButton(
-            'مكتبة الموسيقى',
-            (() {
-              Navigator.of(context).pushNamed(AllMusicScreen.roudName);
-            }),
-          ),
-          SizedBox(
-            height: 3.h,
-          ),
-          CustomButton(
-            'لعب الملف المحلي',
-            (() {
-              Navigator.of(context).pushNamed(LocalFolderView.roudName);
-            }),
-          ),
-        ]),
+        ],
       ),
     );
   }
 
-  Container CustomButton(String text, void Function()? onPressed) {
+  Container CustomButton(
+      String text, void Function()? onPressed, Color? color) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        color: Color(0XFF22496B),
+        color: color ?? Colors.orange.withOpacity(0.7),
       ),
       padding: EdgeInsets.all(1.h),
       child: Padding(

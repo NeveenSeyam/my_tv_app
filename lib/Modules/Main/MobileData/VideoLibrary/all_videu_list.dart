@@ -1,9 +1,20 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/src/widgets/container.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:my_tv_app/Modules/Main/MobileData/VideoLibrary/singel_vid.dart';
+import 'package:my_tv_app/Modules/Main/MobileData/VideoLibrary/videl_model.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:sizer/sizer.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:storage_path/storage_path.dart';
+import 'package:video_player/video_player.dart';
 
 final List<String> entries = <String>['1', '2', '3', '4', '5', '6', '7', '8'];
 
@@ -17,225 +28,169 @@ class AllVideoScreen extends StatefulWidget {
 }
 
 class _AllVideoScreenState extends State<AllVideoScreen> {
+  Future? getData;
+  @override
+  void initState() {
+    getData = getVideoPath();
+    // TODO: implement initState
+    super.initState();
+  }
+
+  List<Files> vedList = [];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromARGB(255, 192, 233, 255),
+        backgroundColor: Color.fromARGB(255, 35, 24, 37),
         appBar: AppBar(
           leading: Padding(
             padding: const EdgeInsets.all(8.0),
             child: Text(
-              'الكل ',
-              style: TextStyle(color: Colors.orange, fontSize: 12.sp),
+              'All ',
+              style: TextStyle(color: Colors.white, fontSize: 12.sp),
             ),
           ),
           actions: [
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(
-                'مكتبة الفيديوهات ',
-                style: TextStyle(color: Colors.orange, fontSize: 12.sp),
+                ' video library  ',
+                style: TextStyle(color: Colors.white, fontSize: 12.sp),
               ),
             ),
           ],
-          backgroundColor: Color.fromARGB(255, 192, 233, 255),
+          backgroundColor: Color.fromARGB(255, 141, 108, 147),
           elevation: 0,
         ),
-        body: ListView.builder(
-            padding: EdgeInsets.all(2.h),
-            itemCount: entries.length,
-            itemBuilder: (BuildContext context, int index) {
-              return Column(
-                children: [
-                  Container(
-                    height: 10.h,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        border: Border.all(color: Colors.blue)),
-                    child: Padding(
-                      padding: EdgeInsets.all(1.h),
-                      child: Container(
-                        child: ListTile(
-                          title: Text(
-                            '${entries[index]}فيديو  ',
-                            textAlign: TextAlign.end,
-                          ),
-                          subtitle: Text('${entries[index]}فيديو ',
-                              textAlign: TextAlign.end),
-                          trailing: Image.asset(
-                            'assets/rec.png',
-                            width: 20.w,
-                            height: 18.w,
-                            fit: BoxFit.fill,
-                          ),
+        body: FutureBuilder(
+          future: getData,
+          builder: (BuildContext context, AsyncSnapshot snapshot) {
+            if (snapshot.hasData) {
+              return ListView.builder(
+                itemCount: vedList.length ?? 0,
+                itemBuilder: (BuildContext context, int index) {
+                  final video = vedList[index];
+                  return Column(
+                    children: [
+                      VideoItem(
+                          url: video.path ?? "",
+                          title: video.displayName ?? ""),
+                      // Spacer()
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Container(
+                          // padding: EdgeInsets.all(10),
+                          height: 0.1.h,
+                          color: Colors.grey,
                         ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 2.h,
-                  )
-                ],
+                      )
+                    ],
+                  );
+                },
               );
-            }));
+            } else if (snapshot.hasError) {
+              return Text("${snapshot.error}");
+            }
+            return CircularProgressIndicator();
+          },
+        ));
   }
 
-  // final FilterOptionGroup _filterOptionGroup = FilterOptionGroup(
-  //   imageOption: const FilterOption(
-  //     sizeConstraint: SizeConstraint(ignoreSize: true),
-  //   ),
-  // );
-  // final int _sizePerPage = 50;
+  Future<List<File>> getVideoFiles() async {
+    final directory = await getExternalStorageDirectory();
+    final videoExtensions = ['.mp4', '.avi', '.mkv', '.mov', '.wmv'];
 
-  // AssetPathEntity? _path;
-  // List<AssetEntity>? _entities;
-  // int _totalEntitiesCount = 0;
+    final videos = <File>[];
+    final files = directory!.listSync(recursive: true);
 
-  // int _page = 0;
-  // bool _isLoading = false;
-  // bool _isLoadingMore = false;
-  // bool _hasMoreToLoad = true;
+    for (final file in files) {
+      if (file is File && videoExtensions.contains(file.path.split('.').last)) {
+        videos.add(file);
+      }
+    }
+    return videos;
+  }
 
-  // Future<void> _requestAssets() async {
-  //   setState(() {
-  //     _isLoading = true;
-  //   });
-  //   // Request permissions.
-  //   final PermissionState ps = await PhotoManager.requestPermissionExtend();
-  //   if (!mounted) {
-  //     return;
-  //   }
-  //   // Further requests can be only proceed with authorized or limited.
-  //   if (!ps.hasAccess) {
-  //     setState(() {
-  //       _isLoading = false;
-  //     });
-  //     showToast('Permission is not accessible.');
-  //     return;
-  //   }
-  //   // Obtain assets using the path entity.
-  //   final List<AssetPathEntity> paths = await PhotoManager.getAssetPathList(
-  //     onlyAll: true,
-  //     filterOption: _filterOptionGroup,
-  //   );
-  //   if (!mounted) {
-  //     return;
-  //   }
-  //   // Return if not paths found.
-  //   if (paths.isEmpty) {
-  //     setState(() {
-  //       _isLoading = false;
-  //     });
-  //     showToast('No paths found.');
-  //     return;
-  //   }
-  //   setState(() {
-  //     _path = paths.first;
-  //   });
-  //   _totalEntitiesCount = await _path!.assetCountAsync;
-  //   final List<AssetEntity> entities = await _path!.getAssetListPaged(
-  //     page: 0,
-  //     size: _sizePerPage,
-  //   );
-  //   if (!mounted) {
-  //     return;
-  //   }
-  //   setState(() {
-  //     _entities = entities;
-  //     _isLoading = false;
-  //     _hasMoreToLoad = _entities!.length < _totalEntitiesCount;
-  //   });
-  // }
+  Future<String?> getVideoPath() async {
+    String? videoPath = "";
+    try {
+      videoPath = await StoragePath.videoPath;
+      if (videoPath == null) return null;
 
-  // Future<void> _loadMoreAsset() async {
-  //   final List<AssetEntity> entities = await _path!.getAssetListPaged(
-  //     page: _page + 1,
-  //     size: _sizePerPage,
-  //   );
-  //   if (!mounted) {
-  //     return;
-  //   }
-  //   setState(() {
-  //     _entities!.addAll(entities);
-  //     _page++;
-  //     _hasMoreToLoad = _entities!.length < _totalEntitiesCount;
-  //     _isLoadingMore = false;
-  //   });
-  // }
+      var response = jsonDecode(videoPath);
+      var res = response as List<dynamic>;
+      List<VideoModel> videos = [];
+      res.forEach((element) {
+        videos.add(VideoModel.fromJson(element));
+      });
 
-  // Widget _buildBody(BuildContext context) {
-  //   if (_isLoading) {
-  //     return const Center(child: CircularProgressIndicator.adaptive());
-  //   }
-  //   if (_path == null) {
-  //     return const Center(child: Text('Request paths first.'));
-  //   }
-  //   if (_entities?.isNotEmpty != true) {
-  //     return const Center(child: Text('No assets found on this device.'));
-  //   }
-  //   return GridView.custom(
-  //     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-  //       crossAxisCount: 4,
-  //     ),
-  //     childrenDelegate: SliverChildBuilderDelegate(
-  //       (BuildContext context, int index) {
-  //         if (index == _entities!.length - 8 &&
-  //             !_isLoadingMore &&
-  //             _hasMoreToLoad) {
-  //           _loadMoreAsset();
-  //         }
-  //         final AssetEntity entity = _entities![index];
-  //         return null;
-  //         // ImageItemWidget(
-  //         //   key: ValueKey<int>(index),
-  //         //   entity: entity,
-  //         //   option: const ThumbnailOption(size: ThumbnailSize.square(200)),
-  //         // );
-  //       },
-  //       childCount: _entities!.length,
-  //       findChildIndexCallback: (Key key) {
-  //         // Re-use elements.
-  //         if (key is ValueKey<int>) {
-  //           return key.value;
-  //         }
-  //         return null;
-  //       },
-  //     ),
-  //   );
-  // }
+      print("data data ${videos.first.files?.length}");
+      print("data data ${videos.length}");
 
-  // @override
-  // Widget build(BuildContext context) {
-  //   return Scaffold(
-  //     appBar: AppBar(title: const Text('photo_manager')),
-  //     body: Column(
-  //       children: <Widget>[
-  //         const Padding(
-  //           padding: EdgeInsets.all(8.0),
-  //           child: Text(
-  //             'This page will only obtain the first page of assets '
-  //             'under the primary album (a.k.a. Recent). '
-  //             'If you want more filtering assets, '
-  //             'head over to "Advanced usages".',
-  //           ),
-  //         ),
-  //         Expanded(child: _buildBody(context)),
-  //       ],
-  //     ),
-  //     persistentFooterButtons: <TextButton>[
-  //       TextButton(
-  //         onPressed: () {
-  //           // Navigator.of(context).push<void>(
-  //           //   MaterialPageRoute<void>(builder: (_) => const IndexPage()),
-  //           // );
-  //         },
-  //         child: const Text('Advanced usages'),
-  //       ),
-  //     ],
-  //     floatingActionButton: FloatingActionButton(
-  //       onPressed: _requestAssets,
-  //       child: const Icon(Icons.developer_board),
-  //     ),
-  //   );
-  // }
+      videos.forEach((element) {
+        element.files?.forEach((e) {
+          vedList.add(e);
+        });
+      });
+      print("vedList data ${vedList.length}");
+    } on PlatformException {
+      videoPath = 'Failed to get path';
+    }
+    return videoPath;
+  }
+}
+
+class VideoItem extends StatefulWidget {
+  final String url;
+  final String title;
+  const VideoItem({super.key, required this.url, required this.title});
+
+  @override
+  State<VideoItem> createState() => _VideoItemState();
+}
+
+class _VideoItemState extends State<VideoItem> {
+  VideoPlayerController? _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = VideoPlayerController.file(File(widget.url))
+      ..initialize().then((_) {
+        setState(() {}); //when your thumbnail will show.
+      });
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _controller?.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: ListTile(
+        leading: _controller?.value.isInitialized == true
+            ? Container(
+                width: 100.0,
+                height: 56.0,
+                child: VideoPlayer(_controller!),
+              )
+            : CircularProgressIndicator(),
+        title: Text(
+          widget.title.split('/').last,
+          style: TextStyle(color: Colors.white),
+        ),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => VideoApp(url: widget.url),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }

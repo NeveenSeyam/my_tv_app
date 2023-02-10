@@ -181,7 +181,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
     ]);
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Color.fromARGB(255, 192, 233, 255),
+        backgroundColor: Color.fromARGB(255, 108, 57, 93),
         body: Consumer(
           builder: (context, ref, child) => FutureBuilder(
             //! we use the future we created in the initState to get the data
@@ -251,16 +251,17 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                               value: 0,
                                             ),
                                             DropdownMenuItem(
-                                              child: Text('إخفاء اسم  القناة'),
+                                              child: Text(
+                                                  ' Hide the channel name  '),
                                               value: 1,
                                             ),
                                             DropdownMenuItem(
                                               child: Text(
-                                                  'تحديث القنوات والأفلام والمسلسلات'),
+                                                  '  Update channels, movies and series '),
                                               value: 2,
                                             ),
                                             DropdownMenuItem(
-                                              child: Text('الترتيب'),
+                                              child: Text(' sort '),
                                               value: 3,
                                             ),
                                           ],
@@ -278,7 +279,12 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                   ),
                                   Center(
                                     child: Container(
-                                      child: const Text('القناة'),
+                                      child: Text(
+                                        'Channel',
+                                        style: TextStyle(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.bold),
+                                      ),
                                       alignment: Alignment.centerLeft,
                                     ),
                                   ),
@@ -375,9 +381,12 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                             height: double.infinity,
                                             alignment: Alignment.center,
                                             decoration: BoxDecoration(
-                                                color: Colors.amber,
+                                                color: Colors.white,
                                                 borderRadius:
-                                                    BorderRadius.circular(15)),
+                                                    BorderRadius.circular(15),
+                                                border: Border.all(
+                                                    color: Colors.purple,
+                                                    width: 2)),
                                             child: Text(
                                                 // dataList
                                                 //       .resources?[index]
@@ -409,7 +418,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                 width: width / 3.3,
                                 height: 35.7.h,
                                 child: Container(
-                                  color: Color.fromARGB(255, 192, 233, 255),
+                                  color: Color.fromARGB(255, 108, 57, 93),
                                   child: Column(children: [
                                     SizedBox(
                                       height: 4.h,
@@ -432,8 +441,8 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: const [
+                                              Text('All'),
                                               Text('0'),
-                                              Text('الكل'),
                                             ],
                                           ),
                                         ),
@@ -449,8 +458,8 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: const [
+                                              Text(' Favourite '),
                                               Text('0'),
-                                              Text(' المفضلة '),
                                             ],
                                           ),
                                         ),
@@ -467,8 +476,8 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: const [
-                                                Text('0'),
                                                 Text('CHANNEL HISTORY'),
+                                                Text('0'),
                                               ],
                                             ),
                                           ),
@@ -484,8 +493,10 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                                   MainAxisAlignment
                                                       .spaceBetween,
                                               children: const [
+                                                Text(
+                                                  ' Uncategorized categories ',
+                                                ),
                                                 Text('0'),
-                                                Text('فئات غير مصنفة'),
                                               ],
                                             ),
                                           ),

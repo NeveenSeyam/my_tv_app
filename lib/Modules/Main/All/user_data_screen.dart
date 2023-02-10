@@ -22,8 +22,8 @@ class UserDataScreen extends StatelessWidget {
                     // width: 10.w,
                     // alignment: Alignment.centerLeft,
                     child: Text(
-                      ' معلومات المستخدم ',
-                      style: TextStyle(fontSize: 10.sp),
+                      '  User Data  ',
+                      style: TextStyle(fontSize: 12.sp),
                     ),
                   ),
                   Container(
@@ -43,7 +43,7 @@ class UserDataScreen extends StatelessWidget {
               ),
             ),
             Text(
-              'لا يوجد بيانات حاليا ',
+              'No data Now ',
               style: TextStyle(fontSize: 10.sp),
             ),
             Container(
@@ -55,32 +55,29 @@ class UserDataScreen extends StatelessWidget {
                 color: Colors.grey,
                 child: Column(children: [
                   dataListRow(
-                    'نيفين ',
-                    'اسم المستخدم',
+                    'Neveen ',
+                    'UserName ',
                   ),
                   dataListRow(
-                    'نشط ',
-                    'حاله الحساب ',
-                  ),
-                  dataListRow(
-                    '-',
-                    'تاريخ انتهاء الاشتراك ',
+                    'Active',
+                    'Accont Status ',
                   ),
                   dataListRow(
                     '-',
-                    'هل الاشتراك تجريبي ',
+                    'Subscription expiration date',
+                  ),
+                  dataListRow('-', 'Do you have a trial subscription?'),
+                  dataListRow(
+                    '-',
+                    'The number of devices currently active',
                   ),
                   dataListRow(
                     '-',
-                    'عدد الاجهزة النشطه الان',
-                  ),
-                  dataListRow(
-                    '-',
-                    'تاريخ انشاء الحساب',
+                    ' Create Acount date ',
                   ),
                   dataListRow(
                     '5',
-                    ' عدد الاجهزة الاقصى',
+                    ' Max device num  ',
                   ),
                 ]),
               ),
@@ -91,27 +88,30 @@ class UserDataScreen extends StatelessWidget {
     );
   }
 
-  Row dataListRow(data1, data2) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        Container(
-            width: 10.w,
+  Padding dataListRow(data1, data2) {
+    return Padding(
+      padding: EdgeInsets.all(0.9.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Container(
             child: Text(
-              data1,
-              textAlign: TextAlign.center,
-            )),
-        SizedBox(
-          width: 60.w,
-        ),
-        Container(
-          child: Text(
-            data2,
-            textAlign: TextAlign.end,
+              data2,
+              textAlign: TextAlign.start,
+            ),
+            width: 80.w,
           ),
-          width: 40.w,
-        )
-      ],
+          SizedBox(
+            width: 80.w,
+          ),
+          Container(
+              width: 10.w,
+              child: Text(
+                data1,
+                textAlign: TextAlign.center,
+              )),
+        ],
+      ),
     );
   }
 }
