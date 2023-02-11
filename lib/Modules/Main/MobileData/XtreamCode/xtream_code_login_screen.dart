@@ -5,8 +5,8 @@ import 'package:my_tv_app/Modules/Main/MobileData/XtreamCode/vpn/vpn_list.dart';
 import 'package:sizer/sizer.dart';
 import 'package:group_radio_button/group_radio_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import '../../../../provider/account_provider.dart';
 import '../../../loding_user_chanels_screen.dart';
@@ -58,7 +58,7 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Color.fromARGB(255, 35, 24, 37),
+        backgroundColor: const Color.fromARGB(255, 35, 24, 37),
         body: Container(
           width: double.infinity,
           padding: EdgeInsets.only(top: 3.h),
@@ -90,7 +90,7 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                   textAlign: TextAlign.start,
                   decoration: InputDecoration(
                     hintText: ' Enter any name ',
-                    hintStyle: TextStyle(
+                    hintStyle: const TextStyle(
                       color: Colors.white24,
                     ),
                     border: OutlineInputBorder(
@@ -111,7 +111,7 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                   textAlign: TextAlign.start,
                   decoration: InputDecoration(
                     hintText: '  user name ',
-                    hintStyle: TextStyle(
+                    hintStyle: const TextStyle(
                       color: Colors.white24,
                     ),
                     border: OutlineInputBorder(
@@ -132,7 +132,7 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                   textAlign: TextAlign.start,
                   decoration: InputDecoration(
                     hintText: ' password  ',
-                    hintStyle: TextStyle(
+                    hintStyle: const TextStyle(
                       color: Colors.white24,
                     ),
                     border: OutlineInputBorder(
@@ -153,7 +153,7 @@ class _XtreamCodeLoginScreenState extends ConsumerState<XtreamCodeLoginScreen> {
                   textAlign: TextAlign.start,
                   decoration: InputDecoration(
                     hintText: 'xtreem code :http://url_here.com:port',
-                    hintStyle: TextStyle(
+                    hintStyle: const TextStyle(
                       color: Colors.white24,
                     ),
                     border: OutlineInputBorder(

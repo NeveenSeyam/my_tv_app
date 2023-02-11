@@ -123,7 +123,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                       'Radio $i',
                                       style: Theme.of(context)
                                           .textTheme
-                                          .subtitle1
+                                          .titleMedium
                                           ?.copyWith(
                                               color: i == 4
                                                   ? Colors.black38
@@ -181,7 +181,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
     ]);
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Color.fromARGB(255, 108, 57, 93),
+        backgroundColor: const Color.fromARGB(255, 108, 57, 93),
         body: Consumer(
           builder: (context, ref, child) => FutureBuilder(
             //! we use the future we created in the initState to get the data
@@ -418,7 +418,7 @@ class _HomeChannelsScreenState extends ConsumerState<HomeChannelsScreen> {
                                 width: width / 3.3,
                                 height: 35.7.h,
                                 child: Container(
-                                  color: Color.fromARGB(255, 108, 57, 93),
+                                  color: const Color.fromARGB(255, 108, 57, 93),
                                   child: Column(children: [
                                     SizedBox(
                                       height: 4.h,

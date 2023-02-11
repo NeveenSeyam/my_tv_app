@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sizer/sizer.dart';
@@ -5,6 +7,7 @@ import 'package:sizer/sizer.dart';
 import '../../Models/serise_info.dart';
 import '../../provider/account_provider.dart';
 import '../../utils/failure.dart';
+import '../Main/All/Movie/channel.dart';
 
 class SeriesInfoByIdScreen extends ConsumerStatefulWidget {
   String action = 'get_series_info';
@@ -25,7 +28,7 @@ class _SeriesInfoByIdScreenState extends ConsumerState<SeriesInfoByIdScreen> {
     //! call the getDataRequset method to get the data
     return await dataProv.getSeriesDataById(
         url:
-            "${dataProv.userUrl}&action=${widget.action}&series_id=${widget.id}",
+            "${dataProv.userUrl}&action=${widget.action}&series_id=${widget.id}}",
         action: widget.action);
   }
 
@@ -45,19 +48,22 @@ class _SeriesInfoByIdScreenState extends ConsumerState<SeriesInfoByIdScreen> {
     super.initState();
   }
 
+  String? seasonsNumber;
   @override
   Widget build(BuildContext context) {
     // SystemChrome.setPreferredOrientations([
     //   DeviceOrientation.landscapeRight,
     //   DeviceOrientation.landscapeRight,
     // ]);
+
     return SafeArea(
       child: Scaffold(
-        body: Column(
+        body: ListView(
+          shrinkWrap: true,
           children: [
             SizedBox(
               width: double.infinity,
-              height: 5.h,
+              //  height: 5.h,
               child: Consumer(
                 builder: (context, ref, child) => FutureBuilder(
                   //! we use the future we created in the initState to get the data
@@ -89,18 +95,98 @@ class _SeriesInfoByIdScreenState extends ConsumerState<SeriesInfoByIdScreen> {
                           ref.watch(accountProvider).getSerisInfoModel ??
                               SerisInfoModel();
 
-                      return ListView(
+                      // dataList.episodes? get firt key
+                      dataList.episodes?.forEach((key, value) {
+                        log("key key $key");
+                        seasonsNumber ??= key;
+                      });
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Image.network(
                             dataList.info?.cover ?? "",
-                            height: 50.h,
+                            height: 45.h,
                             width: 55.w,
                             fit: BoxFit.fill,
                           ),
                           SizedBox(
                             height: 2.h,
                           ),
-                          Text(dataList.info?.name ?? "")
+                          Text(dataList.info?.name ?? ""),
+
+                          // list view
+
+                          if (dataList.seasons?.isNotEmpty ?? false)
+                            SizedBox(
+                              width: 30.h,
+                              child: ListView.builder(
+                                  itemCount: dataList.seasons?.length ?? 0,
+                                  shrinkWrap: true,
+                                  itemBuilder: (context, index) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        seasonsNumber = dataList
+                                            .seasons?[index].seasonNumber
+                                            .toString();
+                                        setState(() {});
+                                      },
+                                      child: Container(
+                                        child: Text(
+                                            dataList.seasons?[index].name ??
+                                                ""),
+                                      ),
+                                    );
+                                  }),
+                            ),
+
+                          // list view
+                          SizedBox(
+                            width: 30.h,
+                            child: ListView.builder(
+                                itemCount: dataList
+                                        .episodes?['$seasonsNumber']?.length ??
+                                    0,
+                                shrinkWrap: true,
+                                itemBuilder: (context, index) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      print(dataList
+                                          .episodes?['$seasonsNumber']?[index]
+                                          .title);
+                                      print(dataList
+                                          .episodes?['$seasonsNumber']?[index]
+                                          .id);
+
+                                      var url =
+                                          ref.read(accountProvider).userUrl;
+
+                                      var getHostFormUrl =
+                                          Uri.parse(url).origin;
+                                      // get the username form url
+                                      var username = Uri.parse(url)
+                                          .queryParameters['username']
+                                          .toString();
+                                      var password = Uri.parse(url)
+                                          .queryParameters['password']
+                                          .toString();
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) => ChannelView(
+                                                  "$getHostFormUrl/series/$username/$password/${dataList.episodes?['$seasonsNumber']?[index].id}.${dataList.episodes?['$seasonsNumber']?[index].containerExtension}",
+                                                )),
+                                      );
+                                    },
+                                    child: Container(
+                                      child: Text(dataList
+                                              .episodes?['$seasonsNumber']
+                                                  ?[index]
+                                              .title ??
+                                          ""),
+                                    ),
+                                  );
+                                }),
+                          ),
                         ],
                       );
                     }

@@ -65,7 +65,7 @@ class _LinkOrChannelsFolderState extends ConsumerState<LinkOrChannelsFolder> {
       DeviceOrientation.landscapeLeft,
     ]);
     return Scaffold(
-        backgroundColor: Color.fromARGB(255, 35, 24, 37),
+        backgroundColor: const Color.fromARGB(255, 35, 24, 37),
         body: Container(
           width: double.infinity,
           padding: EdgeInsets.only(top: 3.h),
@@ -77,8 +77,9 @@ class _LinkOrChannelsFolderState extends ConsumerState<LinkOrChannelsFolder> {
               ),
               Expanded(
                 child: Container(
-                  color: Color.fromARGB(255, 208, 208, 208).withOpacity(0.4),
-                  padding: EdgeInsets.all(10),
+                  color:
+                      const Color.fromARGB(255, 208, 208, 208).withOpacity(0.4),
+                  padding: const EdgeInsets.all(10),
                   width: 200.w,
                   height: 30.h,
                   child: ListView(
@@ -126,7 +127,8 @@ class _LinkOrChannelsFolderState extends ConsumerState<LinkOrChannelsFolder> {
                               onChanged: (value) => setState(() {
                                 _verticalGroupValue = value!;
                               }),
-                              activeColor: Color.fromARGB(255, 35, 24, 37),
+                              activeColor:
+                                  const Color.fromARGB(255, 35, 24, 37),
                               items: _status,
                               itemBuilder: (item) => RadioButtonBuilder(
                                 item,

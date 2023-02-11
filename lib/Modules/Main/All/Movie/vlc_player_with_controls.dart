@@ -256,7 +256,7 @@ class VlcPlayerWithControlsState extends State<VlcPlayerWithControls>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Size: ${_controller!.value.size.width.toInt() ?? 0}x${_controller!.value.size.height.toInt() ?? 0}',
+                        'Size: ${_controller!.value.size.width.toInt()}x${_controller!.value.size.height.toInt()}',
                         textAlign: TextAlign.center,
                         overflow: TextOverflow.ellipsis,
                         style:

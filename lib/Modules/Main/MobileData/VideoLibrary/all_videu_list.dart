@@ -1,16 +1,10 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/src/widgets/container.dart';
-import 'package:flutter/src/widgets/framework.dart';
 import 'package:my_tv_app/Modules/Main/MobileData/VideoLibrary/singel_vid.dart';
 import 'package:my_tv_app/Modules/Main/MobileData/VideoLibrary/videl_model.dart';
-import 'package:oktoast/oktoast.dart';
-import 'package:photo_manager/photo_manager.dart';
 import 'package:sizer/sizer.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:storage_path/storage_path.dart';
@@ -40,7 +34,7 @@ class _AllVideoScreenState extends State<AllVideoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Color.fromARGB(255, 35, 24, 37),
+        backgroundColor: const Color.fromARGB(255, 35, 24, 37),
         appBar: AppBar(
           leading: Padding(
             padding: const EdgeInsets.all(8.0),
@@ -58,7 +52,7 @@ class _AllVideoScreenState extends State<AllVideoScreen> {
               ),
             ),
           ],
-          backgroundColor: Color.fromARGB(255, 141, 108, 147),
+          backgroundColor: const Color.fromARGB(255, 141, 108, 147),
           elevation: 0,
         ),
         body: FutureBuilder(
@@ -66,7 +60,7 @@ class _AllVideoScreenState extends State<AllVideoScreen> {
           builder: (BuildContext context, AsyncSnapshot snapshot) {
             if (snapshot.hasData) {
               return ListView.builder(
-                itemCount: vedList.length ?? 0,
+                itemCount: vedList.length,
                 itemBuilder: (BuildContext context, int index) {
                   final video = vedList[index];
                   return Column(
@@ -90,7 +84,7 @@ class _AllVideoScreenState extends State<AllVideoScreen> {
             } else if (snapshot.hasError) {
               return Text("${snapshot.error}");
             }
-            return CircularProgressIndicator();
+            return const CircularProgressIndicator();
           },
         ));
   }
@@ -119,18 +113,18 @@ class _AllVideoScreenState extends State<AllVideoScreen> {
       var response = jsonDecode(videoPath);
       var res = response as List<dynamic>;
       List<VideoModel> videos = [];
-      res.forEach((element) {
+      for (var element in res) {
         videos.add(VideoModel.fromJson(element));
-      });
+      }
 
       print("data data ${videos.first.files?.length}");
       print("data data ${videos.length}");
 
-      videos.forEach((element) {
+      for (var element in videos) {
         element.files?.forEach((e) {
           vedList.add(e);
         });
-      });
+      }
       print("vedList data ${vedList.length}");
     } on PlatformException {
       videoPath = 'Failed to get path';
@@ -172,15 +166,15 @@ class _VideoItemState extends State<VideoItem> {
       padding: const EdgeInsets.all(8.0),
       child: ListTile(
         leading: _controller?.value.isInitialized == true
-            ? Container(
+            ? SizedBox(
                 width: 100.0,
                 height: 56.0,
                 child: VideoPlayer(_controller!),
               )
-            : CircularProgressIndicator(),
+            : const CircularProgressIndicator(),
         title: Text(
           widget.title.split('/').last,
-          style: TextStyle(color: Colors.white),
+          style: const TextStyle(color: Colors.white),
         ),
         onTap: () {
           Navigator.push(

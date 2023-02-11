@@ -19,7 +19,7 @@ class LoginTypeScreen extends StatelessWidget {
       // DeviceOrientation.portraitUp,
     ]);
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 35, 24, 37),
+      backgroundColor: const Color.fromARGB(255, 35, 24, 37),
       body: Center(
         child: Container(
           // alignment: Alignment.center,
@@ -33,27 +33,27 @@ class LoginTypeScreen extends StatelessWidget {
                 height: 7.h,
               ),
               Container(
-                color: Color.fromARGB(255, 208, 208, 208).withOpacity(0.4),
+                color:
+                    const Color.fromARGB(255, 208, 208, 208).withOpacity(0.4),
                 width: 200.w,
                 height: 35.h,
                 child: ListView(
                   children: [
                     Row(
                       children: [
-                        Container(
+                        SizedBox(
                             width: 100.w,
-                            height: 10.h,
+                            //
                             child: CustomButton(
-                                'load your playList OR File \ URL', () {
+                                'load your playList OR File  URL', () {
                               Navigator.pushNamed(
                                   context, LinkOrChannelsFolder.roudName);
                             })),
                         SizedBox(
                           height: 2.h,
                         ),
-                        Container(
+                        SizedBox(
                             width: 100.w,
-                            height: 10.h,
                             child:
                                 CustomButton('Load your data from device ', () {
                               Navigator.of(context).pushNamed(
@@ -66,7 +66,6 @@ class LoginTypeScreen extends StatelessWidget {
                       children: [
                         SizedBox(
                             width: 100.w,
-                            height: 10.h,
                             child: CustomButton('login with extream codes api ',
                                 () {
                               Navigator.of(context).pushNamed(
@@ -75,7 +74,6 @@ class LoginTypeScreen extends StatelessWidget {
                             })),
                         SizedBox(
                             width: 100.w,
-                            height: 10.h,
                             child: CustomButton('play single stream ', () {
                               Navigator.of(context).pushNamed(
                                 LoginTypeScreen.roudName,
@@ -83,8 +81,7 @@ class LoginTypeScreen extends StatelessWidget {
                             })),
                       ],
                     ),
-                    Container(
-                        height: 10.h,
+                    SizedBox(
                         width: 100.w,
                         child: CustomButton('list users', () {
                           Navigator.of(context).pushNamed(
@@ -110,13 +107,13 @@ class LoginTypeScreen extends StatelessWidget {
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
               color: Colors.white,
-              border: Border.all(color: Color.fromARGB(255, 22, 19, 23))),
+              border: Border.all(color: const Color.fromARGB(255, 22, 19, 23))),
           padding: EdgeInsets.all(2.h),
           child: TextButton(
             onPressed: onPressed,
             child: Text(
               text,
-              style: TextStyle(color: Color.fromARGB(255, 10, 9, 9)),
+              style: const TextStyle(color: Color.fromARGB(255, 10, 9, 9)),
             ),
           ),
         ),
